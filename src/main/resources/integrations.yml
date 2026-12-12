@@ -1,0 +1,41 @@
+# BlackMarket - connections to other plugins
+# Every plugin here is optional. A missing plugin only switches off its own feature.
+# Changes to "enabled" need a server restart. Status in-game: /blackmarket admin -> Integration Status.
+
+squaremap:
+  # The map itself is configured in map.yml.
+  enabled: true
+fancynpcs:
+  enabled: true
+fancyholograms:
+  enabled: true
+placeholderapi:
+  enabled: true
+
+lands:
+  # Markets never appear in a chunk that belongs to a land, or within
+  # config.yml location.claim-buffer-blocks of one.
+  enabled: true
+
+worldguard:
+  enabled: true
+  # true: any WorldGuard region blocks the market (the __global__ region does not count).
+  deny-any-region: true
+  # Regions where a market is allowed anyway (ids).
+  allowed-regions: []
+  # Extra rules: a market is refused where a WorldGuard STATE flag has the given state.
+  # Flag names are looked up in WorldGuard at runtime, so flags added by other plugins work too.
+  # If your server marks claimed land with a WorldGuard flag, add it here, for example:
+  #   deny-flags:
+  #     - {flag: "your-claim-flag", state: ALLOW}
+  # A name WorldGuard does not know is reported in the integration status and ignored.
+  deny-flags: []
+
+vault:
+  # Dirty Money is completely separate from the Vault economy. This optional exchange lets players
+  # BUY Dirty Money with normal server money (/dirtymoney exchange <amount>). OFF by default.
+  exchange:
+    enabled: false
+    # Server money one Dirty Money costs.
+    price-per-unit: 100
+    max-per-exchange: 1000

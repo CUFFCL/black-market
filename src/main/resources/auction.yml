@@ -1,0 +1,223 @@
+# BlackMarket - the Underground Auction (1.0.11). See AUCTION_SETUP.md.
+# The arena positions are set in-game with /blackmarket setup (they use your position and facing).
+# Everything else can be changed here or in /blackmarket admin -> Auctions.
+
+# Public auctions. They also need a valid arena (arena.enabled and /blackmarket setup validate).
+enabled: true
+
+schedule:
+  # automatic auctions; staff can always start one with /blackmarket admin auction start
+  auto: false
+  interval-min-minutes: 360
+  interval-max-minutes: 720
+  # no automatic auction with fewer players online
+  min-players: 3
+
+# Which auction items become the lots (1.0.11). Edit in /blackmarket admin -> Secret Exchange -> Selection Chances.
+selection:
+  # SEQUENTIAL: the first enabled items in catalogue order (as in every earlier version)
+  # WEIGHTED_RANDOM: per lot a rarity is drawn by these weights, then an item of that rarity by its own weight.
+  #   Rarities without an enabled item are left out and their share goes to the others. An item is never chosen
+  #   twice for one auction; the previous auction's items are skipped when others are available.
+  mode: SEQUENTIAL
+  rarity-weights:
+    common: 35
+    uncommon: 25
+    rare: 20
+    epic: 12
+    legendary: 6
+    mythic: 2
+
+join:
+  # time between "The Underground Auction is opening!" and the start; players join during this time
+  window-seconds: 90
+  # reminders during the join window (seconds before the start)
+  reminders: [30]
+  # the Secret Exchange has 100 seats
+  max-participants: 100
+  # worlds from which nobody can join (minigame worlds, for example)
+  blocked-worlds: []
+
+timing:
+  # bidding time per lot
+  bidding-seconds: 60
+  # winner announcement per lot
+  winner-seconds: 5
+  # pause before the next lot
+  cooldown-seconds: 10
+  # lots per auction (one auction item each)
+  lots-per-auction: 1
+  # "going once, going twice" in the last seconds
+  going-at-seconds: [10]
+
+anti-sniping:
+  enabled: true
+  # a bid in the last window-seconds extends the bidding to extend-seconds from that bid...
+  window-seconds: 10
+  extend-seconds: 10
+  # ...at most this many times per lot
+  max-extensions: 6
+
+bidding:
+  show-highest-bidder: true
+  # bids from this amount get a short highlight for the whole room (0 = never)
+  major-bid: 0
+  # quick bid buttons, as multiples of the minimum raise
+  quick-raises: [1, 2, 5, 10]
+
+# Inventories: the plugin never touches inventories. Items won are delivered only after the player has
+# left the auction world, into the inventory of the world they came from. With Multiverse-Inventories the
+# auction world normally has its own inventory group, so players arrive with that group's inventory.
+inventory-safety:
+  # when Multiverse-Inventories is installed but its groups cannot be read, joining is refused
+  # (fail closed) unless this is true
+  trust-unverified-inventory-plugin: false
+  # refuse joining when the auction world shares an inventory group with the player's world
+  require-separate-group: false
+
+# What participants see during the bidding: BOSSBAR (lot, highest bid, next bid, time, one bar updated once
+# a second) or ACTIONBAR (the shorter line of 1.0.4).
+hud:
+  style: BOSSBAR
+
+arena:
+  # set by /blackmarket setup enable after /blackmarket setup validate passes
+  enabled: false
+  world: ""
+  # positions: "x y z yaw pitch" (set them with /blackmarket setup)
+  centre: ""
+  # players inside this radius of the centre are protected (no damage, no PvP, no block changes)
+  radius: 48
+  audience: []
+  auctioneer: ""
+  photographers: []
+  # extra NPCs: "role x y z yaw pitch", role = guard, guest or assistant
+  extras: []
+  display: ""
+  cameras: []
+  entrance: ""
+  exit: ""
+  spectator: ""
+  # used when a player's own return world is gone
+  safe-return: ""
+  protect: true
+
+npcs:
+  # FancyNpcs NPCs when FancyNpcs is installed; otherwise built-in mannequins with the default skin
+  use-fancynpcs: true
+  # most NPCs in the room at once (auctioneer + photographers + extras)
+  max: 8
+  # skins: a file in plugins/FancyNpcs/skins (the bundled originals are copied to skins/blackmarket/),
+  # a player name, or a skin image URL. "" = the default skin.
+  auctioneer:
+    name: "<gold><bold>The Auctioneer"
+    skin: "blackmarket/auctioneer.png"
+  photographer:
+    name: "<gray>Photographer"
+    skin: "blackmarket/photographer.png"
+    # what photographers hold: an observer block looks like a small camera
+    prop: OBSERVER
+  guard:
+    name: "<dark_gray>Security"
+    skin: "blackmarket/guard.png"
+  guest:
+    name: "<gray>Guest"
+    skin: "blackmarket/guest.png"
+  assistant:
+    name: "<gray>Assistant"
+    skin: "blackmarket/assistant.png"
+
+cinematic:
+  enabled: true
+  # CAMERA: the view follows the camera positions while players stay seated in their own game mode (no
+  # spectator mode, no flying; the view is given back at the end). NONE: watched from the seats.
+  # (SPECTATOR from older files means CAMERA.)
+  camera-mode: CAMERA
+  # The participant's own first-person arm and held items are not drawn on their screen at the auction
+  # (seated, introduction, reveal, bidding, staff test). Only their own client is told (its hotbar shows
+  # placeholders with an empty model); the player stays visible to everyone, themselves included, and the
+  # inventory itself is never changed. false: the client draws the arm as usual.
+  hide-hands: true
+  # more participants than this watch from their seats
+  max-camera-viewers: 100
+  # A single sneak never skips anything, and the introduction, the reveal and the opening of the
+  # bidding always play in full. Staff may mark optional parts of the timeline (type SKIPPABLE, until:
+  # <tick>); only those can be skipped, with an intentional double sneak or /blackmarket auction skip.
+  skip:
+    enabled: false
+    gesture: DOUBLE_SNEAK
+    double-sneak-ms: 450
+  # light beam, particles and lighting cues; everything optional pauses when the server is busy and
+  # for players with low effects
+  effects:
+    enabled: true
+    beam: true
+    beam-height: 14
+    max-particles-per-event: 900
+  # the item on the display stand turns once every this many seconds (smoothly, on the client)
+  display-turn-seconds: 4
+  display-scale: 1.6
+  # photographers flash at most this often (seconds) and never at the same moment
+  flash-interval-seconds: 1.2
+  # How long the introduction takes: 1.0 plays the timeline as written; 1.25 is a quarter slower and longer,
+  # 0.8 faster (0.5 to 2). Every time in the timeline is stretched, the camera moves included.
+  pacing: 1.0
+  # A pacing above 1 never stretches the introduction past this many seconds (the bundled ones last 29.5).
+  max-seconds: 30
+  # /blackmarket setup validate and /blackmarket setup cinematic check report camera moves that turn or
+  # travel faster than this (the introduction still plays)
+  camera:
+    max-turn-per-second: 75
+    max-blocks-per-second: 10
+  # The introduction, in ticks (20 ticks = 1 second). Types:
+  #   CAMERA  camera: 1..n | display | auctioneer | photographer-1..n | seat | "x y z yaw pitch"
+  #           move: ticks to get there (0 = a cut; any length, eased in and out)
+  #           optional: ease: smooth | in | out | linear, look: display | auctioneer | stage | audience | 1..n | "x y z"
+  #           (keeps that point in frame), via: 1..n | "x y z" (curves through it) | arc (travels around the look
+  #           point at a steady distance), orbit: degrees (circles the look point, + to the camera's right),
+  #           forward / up / right: blocks and turn / tilt: degrees (shift the named position)
+  #           camera: seat brings every viewer down into their own seat, facing the stage; the view is then
+  #           handed back exactly where the camera is
+  #   TITLE   title, subtitle, fade-in, stay, fade-out (ticks)
+  #   SOUND   sound, volume, pitch          CHAT  text (<auctioneer>, <item>, <rarity>, <price>)
+  #   NPC     npc: auctioneer | photographers | photographer-1..n | all,
+  #           action: LOOK_DISPLAY | LOOK_AUDIENCE | SWING | BOW | PRESENT | PHOTO (raises the camera, two pictures with flash and click)
+  #   FLASH   photographers take pictures   REVEAL  the item rises onto the display stand
+  #   LIGHTS  name: a group of auction.yml lights, state: on | off, fade: ticks (light blocks dim through their levels)
+  #   BEAM    state: on | off (a soft light shaft onto the stand)
+  #   PARTICLES name: sparkle | gold | purple | ring-gold | ring-purple | celebrate
+  #   SKIPPABLE until: <tick> (an optional part; see skip above)
+  #   END     the introduction ends (everybody's own view comes back)
+  # A camera move that is still under way when the next one starts is continued from where the camera is
+  # (it never jumps); the REVEAL waits for a camera that is still travelling. /blackmarket setup cinematic check
+  # lists overlaps, rushed moves, cuts closer than 2 seconds or within 3 seconds after the reveal, shots that
+  # cannot see what they look at or have a wall in the face, and anything the camera would pass through. An imported arena file (/blackmarket setup import) brings its own timeline and
+  # lighting cues; /blackmarket setup cinematic apply puts the current cinematic on an arena imported before.
+  timeline:
+    - {at: 0, type: CAMERA, camera: 1, move: 0}
+    - {at: 0, type: CAMERA, camera: 1, move: 80, forward: 2.0}
+    - {at: 0, type: SOUND, sound: "minecraft:ambient.basalt_deltas.mood", volume: 0.45, pitch: 0.7}
+    - {at: 4, type: TITLE, title: "<gradient:#f2c14e:#ffdd8a><bold>THE UNDERGROUND AUCTION", subtitle: "<gray>Invitation only", fade-in: 10, stay: 50, fade-out: 12}
+    - {at: 70, type: NPC, npc: auctioneer, action: LOOK_AUDIENCE}
+    - {at: 80, type: CAMERA, camera: auctioneer, move: 0, forward: -1.0}
+    - {at: 80, type: CAMERA, camera: auctioneer, move: 120, forward: -0.3, look: auctioneer}
+    - {at: 88, type: NPC, npc: auctioneer, action: BOW}
+    - {at: 112, type: CHAT, text: "<#f2c14e>✦ <auctioneer></#f2c14e> <dark_gray>·</dark_gray> <white>Good evening, and welcome to the Underground Auction."}
+    - {at: 156, type: CHAT, text: "<#f2c14e>✦ <auctioneer></#f2c14e> <dark_gray>·</dark_gray> <white>Tonight's lot is something truly special."}
+    - {at: 190, type: NPC, npc: photographers, action: LOOK_DISPLAY}
+    - {at: 200, type: CAMERA, camera: photographer-1, move: 0, forward: -1.0, up: -0.4}
+    - {at: 200, type: CAMERA, camera: photographer-1, move: 80, forward: -0.7, up: -0.4, look: photographer-1}
+    - {at: 212, type: NPC, npc: photographer-1, action: PHOTO}
+    - {at: 270, type: BEAM, state: "on"}
+    - {at: 280, type: CAMERA, camera: display, move: 0, forward: -0.8, tilt: 7}
+    - {at: 292, type: PARTICLES, name: sparkle}
+    - {at: 300, type: REVEAL}
+    - {at: 302, type: SOUND, sound: "minecraft:block.beacon.activate", volume: 0.6, pitch: 1.2}
+    - {at: 326, type: TITLE, title: "", subtitle: "<item> <dark_gray>·</dark_gray> <rarity> <dark_gray>·</dark_gray> <gray>starting at <#f2c14e><price>", fade-in: 10, stay: 50, fade-out: 10}
+    - {at: 390, type: CAMERA, camera: display, move: 50, forward: -0.8, orbit: 20, look: display}
+    - {at: 440, type: CAMERA, camera: auctioneer, move: 0, forward: -2.5}
+    - {at: 446, type: NPC, npc: auctioneer, action: PRESENT}
+    - {at: 452, type: CHAT, text: "<#f2c14e>✦ <auctioneer></#f2c14e> <dark_gray>·</dark_gray> <white>We open the bidding at <#f2c14e><price></#f2c14e>."}
+    - {at: 465, type: CAMERA, camera: seat, move: 125}
+    - {at: 500, type: BEAM, state: "off"}
+    - {at: 590, type: END}

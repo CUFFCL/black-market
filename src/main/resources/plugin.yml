@@ -1,0 +1,126 @@
+name: BlackMarket
+version: '${version}'
+main: com.cuffcl.blackmarket.BlackMarketPlugin
+api-version: '1.21'
+description: A roaming underground merchant, Dirty Money, quests and a shrinking search zone on the live map.
+
+authors: [CUFFCL]
+# Every integration is optional. They are listed so they load first when present.
+softdepend: [squaremap, FancyNpcs, FancyHolograms, Lands, WorldGuard, Vault, PlaceholderAPI, Arcade, LuckPerms,
+             Multiverse-Core, Multiverse-Inventories, Essentials, Skript, ItemEdit]
+
+commands:
+  blackmarket:
+    description: Black Market information, quests and staff tools.
+    usage: /blackmarket help
+    aliases: [bm]
+  dirtymoney:
+    description: Your Dirty Money balance and history.
+    usage: /dirtymoney [balance|history|top|pay <player> <amount>|help]
+    aliases: [dm]
+  bmreward:
+    description: Console only. Rewards a minigame result once (for Skripts and other plugins).
+    usage: /bmreward <player> <matchId> <participation|victory|place:N> <game> [source]
+    permission: blackmarket.console
+  bmquest:
+    description: Console only. Adds progress to a CUSTOM quest.
+    usage: /bmquest <player> <questId> [amount]
+    permission: blackmarket.console
+  bmannounce:
+    description: Console only. Sends a line through the Black Market announcement queue.
+    usage: /bmannounce <low|normal|high|critical> <message>
+    permission: blackmarket.console
+
+permissions:
+  blackmarket.shop:
+    description: Trade with the merchant.
+    default: true
+  blackmarket.quests:
+    description: Open the quest menu.
+    default: true
+  blackmarket.when:
+    description: See when the next market is due (/blackmarket when).
+    default: true
+  blackmarket.notify:
+    description: Receive Black Market announcements.
+    default: true
+  blackmarket.auction:
+    description: Join, bid at and leave the Underground Auction.
+    default: true
+  blackmarket.firstfinder.exempt:
+    description: Never takes the first finder reward (staff who can see the merchant's position).
+    default: op
+  blackmarket.money.others:
+    description: See other players' Dirty Money.
+    default: op
+  blackmarket.money.pay:
+    description: Send your own Dirty Money to another player (/dirtymoney pay).
+    default: true
+  blackmarket.money.exchange:
+    description: Buy Dirty Money with server money (only when the exchange is switched on).
+    default: true
+  blackmarket.teleport.bypass:
+    description: Teleport into the protected area around the market.
+    default: op
+  blackmarket.reveal.exempt:
+    description: Never announced by the optional buyer reveal.
+    default: false
+  blackmarket.console:
+    description: Hides the console-only commands from players. The commands themselves refuse every sender except the console.
+    default: op
+  blackmarket.admin:
+    description: Open /blackmarket admin.
+    default: op
+  blackmarket.admin.market:
+    description: Start, stop and schedule markets.
+    default: op
+  blackmarket.admin.shop:
+    description: Edit shop items, prices, stock and rotations.
+    default: op
+  blackmarket.admin.economy:
+    description: Change balances and economy limits.
+    default: op
+  blackmarket.admin.quests:
+    description: Enable quests and change their rewards.
+    default: op
+  blackmarket.admin.npc:
+    description: Change how the merchant looks.
+    default: op
+  blackmarket.admin.map:
+    description: Change the live map search zone.
+    default: op
+  blackmarket.admin.announcements:
+    description: Change announcements and hints.
+    default: op
+  blackmarket.admin.location:
+    description: Change where markets may appear, and see the merchant's real position.
+    default: op
+  blackmarket.admin.status:
+    description: See the integration status.
+    default: op
+  blackmarket.admin.debug:
+    description: Diagnostics, self-test, reload, performance and effects.
+    default: op
+  blackmarket.admin.events:
+    description: Special markets (tiers), first finder rewards and the Mythic arrival.
+    default: op
+  blackmarket.admin.auction:
+    description: The Underground Auction - arena setup, items, scheduling, cinematic, NPCs; build in the arena.
+    default: op
+  blackmarket.admin.*:
+    description: Everything in the admin menu.
+    default: op
+    children:
+      blackmarket.admin: true
+      blackmarket.admin.market: true
+      blackmarket.admin.shop: true
+      blackmarket.admin.economy: true
+      blackmarket.admin.quests: true
+      blackmarket.admin.npc: true
+      blackmarket.admin.map: true
+      blackmarket.admin.announcements: true
+      blackmarket.admin.location: true
+      blackmarket.admin.status: true
+      blackmarket.admin.debug: true
+      blackmarket.admin.events: true
+      blackmarket.admin.auction: true

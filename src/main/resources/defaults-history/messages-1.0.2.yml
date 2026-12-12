@@ -1,0 +1,176 @@
+# BlackMarket - all texts (MiniMessage format: https://docs.advntr.dev/minimessage/format.html)
+# <prefix> and <map> work in every message. After editing: /blackmarket admin reload
+#
+# A line you never changed is upgraded automatically when a new version improves it.
+# A line you changed is always shown exactly as you wrote it.
+
+prefix: "<dark_gray>[<dark_purple>Black Market</dark_purple>]</dark_gray> "
+
+# How <map> looks in chat. It opens the server's own /map command when clicked (the command itself
+# belongs to the map plugin; the Black Market only points to it).
+map-command: "<click:run_command:'/map'><hover:show_text:'<gray>Click to open the live Earth map'><aqua><bold><u>/map</u></bold></aqua></hover></click>"
+
+general:
+  no-permission: "<prefix><red>You are not allowed to do that."
+  players-only: "<prefix><red>Only players can do that."
+  unknown-command: "<prefix><gray>Unknown command. Try <white>/blackmarket help</white>."
+  notify-on: "<prefix><green>You will hear about the Black Market again."
+  notify-off: "<prefix><gray>Black Market announcements are muted for you. <white>/blackmarket notify on</white> brings them back."
+
+help:
+  player:
+    - "<dark_purple><bold>Black Market"
+    - "<white>/blackmarket <gray>- is a market open right now?"
+    - "<white>/blackmarket when <gray>- the exact time of the next market"
+    - "<map> <gray>- the live Earth map: the search zone shows where to look"
+    - "<white>/blackmarket quests <gray>- daily and weekly quests"
+    - "<white>/dirtymoney <gray>- your balance  <white>/dirtymoney history <gray>- recent changes"
+    - "<white>/blackmarket claim <gray>- collect items that did not fit in your inventory"
+    - "<white>/blackmarket notify on|off <gray>- announcements"
+  admin:
+    - "<dark_purple><bold>Black Market staff"
+    - "<white>/blackmarket admin <gray>- the admin menu (shop editor, settings, status)"
+    - "<white>/blackmarket admin spawn [here] <gray>- open a market now"
+    - "<white>/blackmarket admin despawn <gray>- close the running market"
+    - "<white>/blackmarket admin schedule <minutes> <gray>- time of the next market"
+    - "<white>/blackmarket admin status | selftest | reload | where | preview"
+    - "<white>/blackmarket admin search <gray>- test the location search without opening a market"
+    - "<white>/blackmarket admin terrain [world x z] <gray>- what the search sees at one position, with its spawn weight"
+    - "<white>/blackmarket admin history [count] <gray>- where the last markets were, with biome and weight"
+    - "<white>/dirtymoney admin give|remove|set <player> <amount> <gray>- change a balance"
+
+market:
+  info-active: "<prefix><light_purple>A Black Market is open!</light_purple> <gray>Search radius <white><radius></white> blocks, closes in <white><time></white>."
+  info-find: "<prefix><gray>Use <map> to open the live Earth map and find the Black Market search zone!"
+  info-map: "<prefix><gray>Live map: <aqua><url>"
+  info-next: "<prefix><gray>No market right now. The next one is expected in about <white><time></white>."
+  info-inactive: "<prefix><gray>No market right now. Listen for rumours... <white>/blackmarket when</white> tells you when the next one is due."
+  found: "<prefix><green>You found the Underground Merchant! Right-click to trade."
+
+announcements:
+  spawned: "<prefix><light_purple>A mysterious merchant has appeared!</light_purple><newline><prefix><gray>Use <map> to open the live Earth map and find the Black Market search zone! <dark_gray>(radius <radius> blocks, <time> left)"
+  zone-shrunk: "<prefix><yellow>The search zone has narrowed to a radius of <white><radius></white> blocks!</yellow> <gray>See <map>. <white><time></white> left."
+  discovered: "<prefix><gold><player></gold> <yellow>has found the Underground Merchant!"
+  closed: "<prefix><gray>The Underground Merchant has vanished into the shadows."
+  buyer-revealed: "<prefix><red>Rumour has it that <white><player></white> carries contraband near <white><x>, <z></white> (<world>, within about <accuracy> blocks)."
+
+when:
+  # Formats of the date and time (Java DateTimeFormatter patterns) and their language.
+  time-format: "HH:mm"
+  date-format: "EEEE d MMMM, HH:mm"
+  locale: "en"
+  next: "<prefix><gray>Next market: <white><when></white> <dark_gray>(<zone>)"
+  starts-in: "<prefix><gray>Starts in: <white><in>"
+  open: "<prefix><light_purple>A market is open now.</light_purple> <gray>It closes at <white><when></white> <dark_gray>(<zone>)</dark_gray><gray>, in <white><in></white>."
+  open-find: "<prefix><gray>Use <map> to open the live Earth map and find the Black Market search zone!"
+  scheduled-find: "<prefix><gray>When it appears, use <map> to see its search zone on the live Earth map."
+  closing: "<prefix><gray>The market is closing right now. <white>/blackmarket when</white> will show the next one in a moment."
+  preparing: "<prefix><gray>A market is being prepared right now. Watch the chat!"
+  waiting: "<prefix><gray>The next market is due, but it waits until at least <white><players></white> players are online (now <white><online></white>)."
+  retry: "<prefix><gray>At the planned time no safe place was found, so the merchant tries again at this time."
+  by-staff: "<prefix><gray>This time was set by staff."
+  not-guaranteed: "<prefix><dark_gray>Planned, not promised:</dark_gray> <gray><reasons>."
+  reason-players: "it needs at least <players> players online"
+  reason-chance: "the merchant only comes with a <chance>% chance; otherwise a new time is chosen"
+  separator: "; "
+  none-auto-off: "<prefix><gray>No market is scheduled: automatic markets are switched off. Staff can still open one."
+  none: "<prefix><gray>No market is scheduled at the moment. A new time is chosen within a few seconds; try again shortly."
+
+bossbar: "<dark_purple>Black Market</dark_purple> <gray>• search radius <white><radius></white> • <white><time></white> left"
+
+hints:
+  biome: "<prefix><gray>A clue has been discovered: the merchant is hiding in a <yellow><value></yellow> region."
+  elevation-low: "<prefix><gray>A clue has been discovered: the merchant is on <yellow>low ground</yellow>, near sea level."
+  elevation-mid: "<prefix><gray>A clue has been discovered: the merchant is up in the <yellow>hills</yellow>."
+  elevation-high: "<prefix><gray>A clue has been discovered: the merchant is <yellow>high in the mountains</yellow>."
+  half-north: "<prefix><gray>A clue has been discovered: look in the <yellow>northern half</yellow> of the search zone."
+  half-south: "<prefix><gray>A clue has been discovered: look in the <yellow>southern half</yellow> of the search zone."
+  half-east: "<prefix><gray>A clue has been discovered: look in the <yellow>eastern half</yellow> of the search zone."
+  half-west: "<prefix><gray>A clue has been discovered: look in the <yellow>western half</yellow> of the search zone."
+
+teleport:
+  blocked-into: "<prefix><red>You cannot teleport there right now.</red> <gray>The Black Market must be found on foot."
+  blocked-out-of: "<prefix><red>You cannot teleport away from the Black Market."
+
+shop:
+  gui:
+    balance-name: "<gold>Your balance"
+    balance-line: "<white><amount> <gray><currency>"
+    time-name: "<yellow>The merchant leaves in"
+    time-line: "<white><time>"
+    category-name: "<aqua>Category"
+    empty-name: "<red>Nothing for sale"
+    empty-line: "<gray>The merchant has nothing to offer right now."
+    quests-name: "<green>Quests"
+    quests-line: "<gray>Earn more by completing quests."
+    confirm-title: "<dark_purple>Confirm purchase"
+    confirm-yes: "<green><bold>Buy"
+    confirm-no: "<red>Cancel"
+    confirm-price: "<gray>Price: <gold><price> <currency>"
+  lore:
+    featured: "<gold>★ Featured"
+    rarity: "<gray>Rarity: <rarity>"
+    price: "<gray>Price: <gold><price> <currency>"
+    stock: "<gray>Left in stock: <white><stock>"
+    limit: "<gray>You bought: <white><bought><gray>/<white><limit>"
+    click-to-buy: "<green>Click to buy"
+    sold-out: "<red><bold>SOLD OUT"
+    limit-reached: "<red>You reached the limit for this item"
+    too-expensive: "<red>You cannot afford this"
+  result:
+    bought: "<prefix><green>You bought <white><item></white> for <gold><price> <currency></gold>. <gray>Balance: <white><balance>"
+    bought-pending: "<prefix><green>You bought <white><item></white>, but your inventory is full. <yellow>Make room and use /blackmarket claim."
+    busy: "<prefix><gray>One moment, your last purchase is still being processed."
+    closed: "<prefix><red>The market is closed."
+    changed: "<prefix><red>This offer just changed. Have another look."
+    sold-out: "<prefix><red>Someone was faster: this item is sold out."
+    limit: "<prefix><red>You cannot buy more of this item in this market."
+    insufficient: "<prefix><red>You do not have enough <currency>."
+    inventory-full: "<prefix><red>Make room in your inventory first. Nothing was charged."
+    error: "<prefix><red>Something went wrong. Nothing was charged."
+  claim:
+    nothing: "<prefix><gray>Nothing is waiting for you."
+    delivered: "<prefix><green><delivered> item(s) you paid for are now in your inventory."
+    still-waiting: "<prefix><yellow><delivered> item(s) delivered, <waiting> still waiting. Make room and use /blackmarket claim."
+
+quests:
+  completed: "<prefix><green>Quest complete: <white><quest></white>! <gray>Collect your reward with <white>/blackmarket quests</white>."
+  gui:
+    title: "<dark_purple>Black Market Quests"
+    daily-name: "<yellow>Daily quests"
+    weekly-name: "<aqua>Weekly quests"
+    resets: "<gray>New quests in <white><time>"
+    reward: "<gray>Reward: <gold><amount> <currency>"
+    in-progress: "<gray>In progress"
+    claim: "<green><bold>Click to collect your reward"
+    claimed: "<dark_gray>Reward collected"
+  result:
+    ok: "<prefix><green>Reward collected for <white><quest></white>: <gold>+<amount> <currency>"
+    not-completed: "<prefix><red>This quest is not finished yet."
+    already-claimed: "<prefix><gray>You already collected this reward."
+    capped: "<prefix><yellow>You reached today's earning limit. Collect this reward tomorrow."
+    max-balance: "<prefix><red>Your balance is at the maximum."
+    error: "<prefix><red>Something went wrong. Nothing was lost; try again."
+
+money:
+  balance: "<prefix><gray>You have <gold><amount> <currency></gold>."
+  balance-other: "<prefix><gray><player> has <gold><amount> <currency></gold>."
+  earned-today: "<prefix><gray>Earned today: <white><earned></white> of <white><cap></white> <currency>."
+  unknown-player: "<prefix><red>No player called <white><player></white> is known."
+  invalid-amount: "<prefix><red>The amount must be a whole number from 1 to 1000000000."
+  failed: "<prefix><red>That did not work. Nothing was changed."
+  admin-usage: "<prefix><gray>Usage: <white>/dirtymoney admin give|remove|set <player> <amount></white> or <white>/dirtymoney admin history <player>"
+  admin-done: "<prefix><green><player> now has <gold><balance> <currency></gold>."
+  admin-insufficient: "<prefix><red><player> only has <balance>. Nothing was removed."
+  admin-max: "<prefix><red>That would pass the maximum balance of <max>."
+  history-header: "<prefix><gray>Latest changes for <white><player></white>:"
+  history-plus: "<gray><time> <green>+<amount></green> <gray>→ <white><balance></white> <dark_gray><reason>"
+  history-minus: "<gray><time> <red>-<amount></red> <gray>→ <white><balance></white> <dark_gray><reason>"
+  history-empty: "<gray>No changes yet."
+  top-header: "<prefix><gray>Most <currency>:"
+  top-line: "<gray><place>. <white><player></white> <gold><amount>"
+  minigame-reward: "<prefix><green>+<amount> <currency></green> <gray>for <white><game></white> (<result>)."
+  exchange-disabled: "<prefix><gray>The exchange is not available."
+  exchange-usage: "<prefix><gray>Usage: <white>/dirtymoney exchange <amount></white> (1 to <max>). One <currency> costs <white><rate></white>."
+  exchange-poor: "<prefix><red>You need <cost> for that."
+  exchange-done: "<prefix><green>You exchanged <cost> for <gold><amount> <currency></gold>."

@@ -1,0 +1,1890 @@
+{
+ "world": "obsidian_exchange_v2",
+ "origin": [
+  0,
+  64,
+  0
+ ],
+ "schematic": {
+  "min": [
+   -18,
+   59,
+   -35
+  ],
+  "max": [
+   18,
+   103,
+   21
+  ],
+  "size": [
+   37,
+   45,
+   57
+  ],
+  "palette": 89,
+  "block_entities": 41
+ },
+ "positions": {
+  "centre": [
+   0.5,
+   68.0,
+   -2.5,
+   180.0,
+   0.0
+  ],
+  "auctioneer": [
+   6.5,
+   68.0,
+   -15.5,
+   18.9,
+   0.0
+  ],
+  "display": [
+   0.5,
+   69.0,
+   -11.5,
+   0.0,
+   0.0
+  ],
+  "spectator": [
+   0.5,
+   71.0,
+   10.5,
+   180.0,
+   5.0
+  ],
+  "photographers": [
+   [
+    -11.5,
+    65.0,
+    -9.5,
+    -99.5,
+    -15.6
+   ],
+   [
+    12.5,
+    65.0,
+    -9.5,
+    99.5,
+    -15.6
+   ],
+   [
+    -8.5,
+    67.0,
+    -18.5,
+    -52.1,
+    0.0
+   ]
+  ],
+  "extras": [
+   [
+    "assistant",
+    [
+     -3.5,
+     67.0,
+     -15.5,
+     -12.9,
+     0.0
+    ]
+   ],
+   [
+    "guard",
+    [
+     -13.5,
+     71.0,
+     10.5,
+     180.0,
+     0.0
+    ]
+   ],
+   [
+    "guard",
+    [
+     14.5,
+     71.0,
+     10.5,
+     180.0,
+     0.0
+    ]
+   ]
+  ]
+ },
+ "cameras": [
+  {
+   "name": "The hall",
+   "x": -9.5,
+   "y": 87.5,
+   "z": 15.5,
+   "yaw": -159.9,
+   "pitch": 26.2,
+   "why": "High from beside the rose window across the whole hall to the stage"
+  },
+  {
+   "name": "The vault",
+   "x": 6.5,
+   "y": 78.0,
+   "z": 12.5,
+   "yaw": 165.1,
+   "pitch": -35.4,
+   "why": "Looking up along the coffered vault and the chandeliers to the great arch"
+  },
+  {
+   "name": "The audience",
+   "x": 0.5,
+   "y": 75.0,
+   "z": -17.5,
+   "yaw": -0.0,
+   "pitch": 19.2,
+   "why": "From the stage over the pedestal to the seated audience"
+  },
+  {
+   "name": "The auctioneer",
+   "x": 3.2,
+   "y": 69.6,
+   "z": -10.8,
+   "yaw": -144.9,
+   "pitch": 2.0,
+   "why": "Three-quarter view of the auctioneer at the podium"
+  },
+  {
+   "name": "The photographers",
+   "x": -13.0,
+   "y": 67.4,
+   "z": -7.6,
+   "yaw": -106.1,
+   "pitch": -10.5,
+   "why": "Over a photographer's shoulder to the pedestal"
+  },
+  {
+   "name": "The lot",
+   "x": 1.9,
+   "y": 69.3,
+   "z": -9.2,
+   "yaw": 148.7,
+   "pitch": -14.6,
+   "why": "Close-up of the lot on the pedestal"
+  },
+  {
+   "name": "Bidding opens",
+   "x": 8.5,
+   "y": 72.8,
+   "z": -18.5,
+   "yaw": 20.4,
+   "pitch": 13.0,
+   "why": "From behind the podium out over the audience"
+  },
+  {
+   "name": "The stage",
+   "x": 0.5,
+   "y": 66.4,
+   "z": -2.6,
+   "yaw": -180.0,
+   "pitch": -28.9,
+   "why": "Low from the centre aisle up to the stage and the great arch"
+  }
+ ],
+ "groups": [
+  {
+   "name": "Row 1 left",
+   "seats": 6,
+   "always": true
+  },
+  {
+   "name": "Row 1 right",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 2 left",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 2 right",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 3 left",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 3 right",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 4 left",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 4 right",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 5 left",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 5 right",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 6 left",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 6 right",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 7 left",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "Row 7 right",
+   "seats": 6,
+   "always": false
+  },
+  {
+   "name": "VIP balcony row A",
+   "seats": 8,
+   "always": false
+  },
+  {
+   "name": "VIP balcony row B",
+   "seats": 8,
+   "always": false
+  }
+ ],
+ "seats": [
+  {
+   "x": -1.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 0,
+   "chair": [
+    -2,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -2.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 0,
+   "chair": [
+    -3,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -3.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 0,
+   "chair": [
+    -4,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 0,
+   "chair": [
+    -5,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 0,
+   "chair": [
+    -6,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -6.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 0,
+   "chair": [
+    -7,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 2.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 1,
+   "chair": [
+    2,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 3.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 1,
+   "chair": [
+    3,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 4.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 1,
+   "chair": [
+    4,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 1,
+   "chair": [
+    5,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 1,
+   "chair": [
+    6,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 7.5,
+   "y": 64.0,
+   "z": -3.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 1,
+   "chair": [
+    7,
+    64,
+    -4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -1.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 2,
+   "chair": [
+    -2,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -2.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 2,
+   "chair": [
+    -3,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -3.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 2,
+   "chair": [
+    -4,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 2,
+   "chair": [
+    -5,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 2,
+   "chair": [
+    -6,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -6.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 2,
+   "chair": [
+    -7,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 2.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 3,
+   "chair": [
+    2,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 3.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 3,
+   "chair": [
+    3,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 4.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 3,
+   "chair": [
+    4,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 3,
+   "chair": [
+    5,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 3,
+   "chair": [
+    6,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 7.5,
+   "y": 65.0,
+   "z": -1.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 3,
+   "chair": [
+    7,
+    65,
+    -2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -1.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 4,
+   "chair": [
+    -2,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -2.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 4,
+   "chair": [
+    -3,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -3.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 4,
+   "chair": [
+    -4,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 4,
+   "chair": [
+    -5,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 4,
+   "chair": [
+    -6,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -6.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 4,
+   "chair": [
+    -7,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 2.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 5,
+   "chair": [
+    2,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 3.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 5,
+   "chair": [
+    3,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 4.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 5,
+   "chair": [
+    4,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 5,
+   "chair": [
+    5,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 5,
+   "chair": [
+    6,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 7.5,
+   "y": 66.0,
+   "z": 0.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 5,
+   "chair": [
+    7,
+    66,
+    0,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -1.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 6,
+   "chair": [
+    -2,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -2.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 6,
+   "chair": [
+    -3,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -3.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 6,
+   "chair": [
+    -4,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 6,
+   "chair": [
+    -5,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 6,
+   "chair": [
+    -6,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -6.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 6,
+   "chair": [
+    -7,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 2.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 7,
+   "chair": [
+    2,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 3.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 7,
+   "chair": [
+    3,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 4.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 7,
+   "chair": [
+    4,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 7,
+   "chair": [
+    5,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 7,
+   "chair": [
+    6,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 7.5,
+   "y": 67.0,
+   "z": 2.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 7,
+   "chair": [
+    7,
+    67,
+    2,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -1.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 8,
+   "chair": [
+    -2,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -2.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 8,
+   "chair": [
+    -3,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -3.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 8,
+   "chair": [
+    -4,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 8,
+   "chair": [
+    -5,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 8,
+   "chair": [
+    -6,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -6.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 8,
+   "chair": [
+    -7,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 2.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 9,
+   "chair": [
+    2,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 3.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 9,
+   "chair": [
+    3,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 4.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 9,
+   "chair": [
+    4,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 9,
+   "chair": [
+    5,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 9,
+   "chair": [
+    6,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 7.5,
+   "y": 68.0,
+   "z": 4.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 9,
+   "chair": [
+    7,
+    68,
+    4,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -1.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 10,
+   "chair": [
+    -2,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -2.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 10,
+   "chair": [
+    -3,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -3.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 10,
+   "chair": [
+    -4,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 10,
+   "chair": [
+    -5,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 10,
+   "chair": [
+    -6,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -6.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 10,
+   "chair": [
+    -7,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 2.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 11,
+   "chair": [
+    2,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 3.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 11,
+   "chair": [
+    3,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 4.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 11,
+   "chair": [
+    4,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 11,
+   "chair": [
+    5,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 11,
+   "chair": [
+    6,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 7.5,
+   "y": 69.0,
+   "z": 6.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 11,
+   "chair": [
+    7,
+    69,
+    6,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -1.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 12,
+   "chair": [
+    -2,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -2.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 12,
+   "chair": [
+    -3,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -3.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 12,
+   "chair": [
+    -4,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 12,
+   "chair": [
+    -5,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 12,
+   "chair": [
+    -6,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -6.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 12,
+   "chair": [
+    -7,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 2.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 13,
+   "chair": [
+    2,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 3.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 13,
+   "chair": [
+    3,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 4.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 13,
+   "chair": [
+    4,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 13,
+   "chair": [
+    5,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 13,
+   "chair": [
+    6,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 7.5,
+   "y": 70.0,
+   "z": 8.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 13,
+   "chair": [
+    7,
+    70,
+    8,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 76.0,
+   "z": 13.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 14,
+   "chair": [
+    -5,
+    76,
+    13,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 76.0,
+   "z": 13.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 14,
+   "chair": [
+    5,
+    76,
+    13,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 76.0,
+   "z": 13.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 14,
+   "chair": [
+    -6,
+    76,
+    13,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 76.0,
+   "z": 13.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 14,
+   "chair": [
+    6,
+    76,
+    13,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -8.5,
+   "y": 76.0,
+   "z": 13.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 14,
+   "chair": [
+    -9,
+    76,
+    13,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 9.5,
+   "y": 76.0,
+   "z": 13.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 14,
+   "chair": [
+    9,
+    76,
+    13,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -9.5,
+   "y": 76.0,
+   "z": 13.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 14,
+   "chair": [
+    -10,
+    76,
+    13,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 10.5,
+   "y": 76.0,
+   "z": 13.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 14,
+   "chair": [
+    10,
+    76,
+    13,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -4.5,
+   "y": 77.0,
+   "z": 15.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 15,
+   "chair": [
+    -5,
+    77,
+    15,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 5.5,
+   "y": 77.0,
+   "z": 15.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 15,
+   "chair": [
+    5,
+    77,
+    15,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -5.5,
+   "y": 77.0,
+   "z": 15.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 15,
+   "chair": [
+    -6,
+    77,
+    15,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 6.5,
+   "y": 77.0,
+   "z": 15.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 15,
+   "chair": [
+    6,
+    77,
+    15,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -8.5,
+   "y": 77.0,
+   "z": 15.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 15,
+   "chair": [
+    -9,
+    77,
+    15,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 9.5,
+   "y": 77.0,
+   "z": 15.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 15,
+   "chair": [
+    9,
+    77,
+    15,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": -9.5,
+   "y": 77.0,
+   "z": 15.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 15,
+   "chair": [
+    -10,
+    77,
+    15,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  },
+  {
+   "x": 10.5,
+   "y": 77.0,
+   "z": 15.5,
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "group": 15,
+   "chair": [
+    10,
+    77,
+    15,
+    "crimson_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   ]
+  }
+ ],
+ "lights": {
+  "house": [
+   [
+    -12,
+    67,
+    -9,
+    15,
+    7
+   ],
+   [
+    -12,
+    67,
+    -4,
+    15,
+    7
+   ],
+   [
+    -12,
+    70,
+    1,
+    15,
+    7
+   ],
+   [
+    -12,
+    72,
+    6,
+    15,
+    7
+   ],
+   [
+    -6,
+    67,
+    -9,
+    15,
+    7
+   ],
+   [
+    -6,
+    67,
+    -4,
+    15,
+    7
+   ],
+   [
+    -6,
+    70,
+    1,
+    15,
+    7
+   ],
+   [
+    -6,
+    72,
+    6,
+    15,
+    7
+   ],
+   [
+    0,
+    67,
+    -9,
+    15,
+    7
+   ],
+   [
+    0,
+    67,
+    -4,
+    15,
+    7
+   ],
+   [
+    0,
+    70,
+    1,
+    15,
+    7
+   ],
+   [
+    0,
+    72,
+    6,
+    15,
+    7
+   ],
+   [
+    6,
+    67,
+    -9,
+    15,
+    7
+   ],
+   [
+    6,
+    67,
+    -4,
+    15,
+    7
+   ],
+   [
+    6,
+    70,
+    1,
+    15,
+    7
+   ],
+   [
+    6,
+    72,
+    6,
+    15,
+    7
+   ],
+   [
+    12,
+    67,
+    -9,
+    15,
+    7
+   ],
+   [
+    12,
+    67,
+    -4,
+    15,
+    7
+   ],
+   [
+    12,
+    70,
+    1,
+    15,
+    7
+   ],
+   [
+    12,
+    72,
+    6,
+    15,
+    7
+   ]
+  ],
+  "stage": [
+   [
+    -2,
+    71,
+    -11,
+    15,
+    11
+   ],
+   [
+    2,
+    71,
+    -11,
+    15,
+    11
+   ],
+   [
+    0,
+    72,
+    -9,
+    15,
+    11
+   ],
+   [
+    0,
+    71,
+    -14,
+    15,
+    11
+   ],
+   [
+    6,
+    71,
+    -12,
+    15,
+    11
+   ],
+   [
+    4,
+    71,
+    -17,
+    15,
+    11
+   ],
+   [
+    -5,
+    71,
+    -17,
+    15,
+    11
+   ],
+   [
+    0,
+    73,
+    -20,
+    15,
+    11
+   ]
+  ]
+ },
+ "data_version": 4671,
+ "chunks": {
+  "count": 20,
+  "x": [
+   -2,
+   1
+  ],
+  "z": [
+   -3,
+   1
+  ]
+ },
+ "spawn": [
+  0,
+  71,
+  10
+ ],
+ "sit_height": 0.475
+}

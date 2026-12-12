@@ -1,0 +1,39 @@
+# BlackMarket - listening to the plugin's events from Skript (needs the addon skript-reflect)
+#
+# EXAMPLE ONLY. Not verified on a server with skript-reflect installed: the event classes and their
+# getters below are exactly the ones in the plugin (see docs/INTEGRATIONS.md), the Skript syntax follows
+# the skript-reflect documentation. Test on a staging server before using it.
+#
+# Events (package com.cuffcl.blackmarket.api.event):
+#   BlackMarketSpawnEvent        getEventId(), getLocation() [SECRET: never show it], getEndsAt(), getSearchRadius()   (cancellable)
+#   BlackMarketZoneChangeEvent   getEventId(), getPhase(), getWorld(), getCenterX(), getCenterZ(), getRadius()
+#   BlackMarketDiscoverEvent     getEventId(), getPlayer(), isFirst()
+#   BlackMarketPurchaseEvent     getPlayer(), getEventId(), getPurchaseId(), getItemId(), getItem(), getPrice()
+#   BlackMarketDespawnEvent      getEventId(), getReason()
+#   DirtyMoneyBalanceChangeEvent getPlayerId(), getBefore(), getAfter(), getType(), getSource()
+
+import:
+    com.cuffcl.blackmarket.api.event.BlackMarketSpawnEvent
+    com.cuffcl.blackmarket.api.event.BlackMarketZoneChangeEvent
+    com.cuffcl.blackmarket.api.event.BlackMarketDiscoverEvent
+    com.cuffcl.blackmarket.api.event.BlackMarketPurchaseEvent
+    com.cuffcl.blackmarket.api.event.BlackMarketDespawnEvent
+
+on BlackMarketSpawnEvent:
+    # for example: ping a Discord webhook, start your own side event...
+    send "[script] A Black Market opened, first search radius %event.getSearchRadius()%" to console
+
+on BlackMarketZoneChangeEvent:
+    # the centre and radius are the public circle from the live map, not the merchant's position
+    send "[script] Search zone %event.getPhase() + 1%: radius %event.getRadius()%" to console
+
+on BlackMarketDiscoverEvent:
+    if event.isFirst() is true:
+        # a small extra for the first finder, through the normal console command
+        execute console command "dirtymoney admin give %event.getPlayer().getName()% 10"
+
+on BlackMarketPurchaseEvent:
+    send "[script] %event.getPlayer().getName()% bought item ##%event.getItemId()% for %event.getPrice()%" to console
+
+on BlackMarketDespawnEvent:
+    send "[script] The Black Market closed (%event.getReason()%)" to console

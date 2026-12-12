@@ -1,0 +1,27 @@
+# BlackMarket - shop settings
+# The items themselves are NOT in this file. Staff add and edit them in-game:
+#   /blackmarket admin -> Shop Editor -> click an item in your own inventory.
+# Items are stored complete (name, lore, enchantments, custom model data, plugin data) in the database.
+
+gui:
+  # MiniMessage format.
+  title: "<dark_purple>Black Market"
+  # Players confirm every purchase.
+  confirm-purchases: true
+  # Shortest time between two shop clicks of one player (milliseconds).
+  click-cooldown-ms: 300
+
+rotation:
+  # How many items are on sale in one market.
+  slots: 14
+  # Places reserved for items marked as featured.
+  featured-slots: 3
+  # Named rotations. Every market uses one of them; items can be assigned to rotations in the item editor.
+  # An item without any rotation is part of all of them.
+  names: [default]
+  # SEQUENTIAL: one rotation after another. RANDOM: a random rotation for every market.
+  order: SEQUENTIAL
+
+editor:
+  # Starting price of an item staff add in-game.
+  default-price: 100

@@ -1,0 +1,58 @@
+# BlackMarket - live map (squaremap)
+# Everything here can be changed in-game: /blackmarket admin -> Map Integration.
+
+# Show the search zone on the live map.
+enabled: true
+
+layer:
+  # Name in the map's layer list.
+  label: "Black Market Hunt"
+  # Players can switch the layer on and off.
+  show-controls: true
+  default-hidden: false
+  priority: 50
+  z-index: 250
+
+# The shrinking search zone: from minute X of the market, show a circle with this radius (blocks).
+# Rules: the first stage starts at 0, every stage starts later and is smaller than the one before.
+# The merchant is inside every circle, and every circle lies completely inside the previous one.
+stages:
+  - {at-minutes: 0, radius: 2000}
+  - {at-minutes: 10, radius: 1000}
+  - {at-minutes: 20, radius: 450}
+  - {at-minutes: 25, radius: 200}
+
+style:
+  fill-color: "#8A2BE2"
+  # 0 = invisible, 1 = solid
+  fill-opacity: 0.25
+  stroke-color: "#FF3355"
+  stroke-opacity: 0.9
+  stroke-weight: 3
+
+# The circle centre is random. The merchant is between min and max of the radius away from the centre
+# (as a share of the radius), so never in the middle and never on the edge.
+randomization:
+  min-center-offset: 0.15
+  max-center-offset: 0.85
+
+tooltip:
+  title: "Black Market search zone"
+  show-remaining-time: true
+  show-next-reduction: true
+  # How often the times in the tooltip are refreshed (seconds). The circle itself is only
+  # redrawn when the stage changes. 0 = never refresh.
+  refresh-seconds: 60
+
+# May the map ever show the exact position?
+#   NEVER            no (default)
+#   FINAL_MINUTES    during the last minutes (reveal-final-minutes)
+#   AFTER_DISCOVERY  once a player has found the merchant
+reveal-exact-location: NEVER
+reveal-final-minutes: 2
+
+# Chat line when the zone shrinks (sent together with the map change).
+announce-zone-changes: true
+
+# How long a staff preview stays on the map (seconds).
+preview-seconds: 120

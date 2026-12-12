@@ -1,0 +1,217 @@
+# BlackMarket - the merchant's regional looks (1.0.12). See ADMIN_GUIDE.md -> "Merchant looks".
+#
+# When a market opens, the merchant wears clothing that fits the region and climate of the place: a skin from
+# the theme's pool and a few props in the same style. The looks are travelling clothing in the colours and cuts
+# of a broad region, never costumes: no religious or ceremonial items, no exaggerated features. Every merchant
+# wears the Black Market's small violet pin, and every prop set has a violet accent.
+#
+# The on/off switches, the fallback and the test override are in config.yml (merchant.themes) and in-game:
+# /blackmarket admin -> Market Control -> Merchant Looks.
+#
+# How the look is chosen (the first that applies):
+#   1. the test override (config.yml merchant.themes.override)
+#   2. one of your own regions below (block rectangles on your map)
+#   3. the broad Earth region of the place, when earth-map is set up (see below)
+#   4. the climate: snow or ice on the ground, or a desert, jungle or savanna biome
+#   5. the fallback (config.yml merchant.themes.fallback, normally "default")
+# A look from 3 is swapped for the climate's look when the clothing clearly does not fit the ground there
+# (light clothing on snow, a winter coat in a desert or jungle).
+
+themes:
+  default:
+    name: "Black Market Trader"
+    # what the clothing is made for: ANY, COLD, TEMPERATE, WARM or HOT
+    climate: ANY
+    # FancyNpcs skins (files under plugins/FancyNpcs/skins/, a player name or a URL); one per market, by turn
+    skins: ["blackmarket/merchant_default_1.png", "blackmarket/merchant_default_2.png", "blackmarket/merchant_default_3.png"]
+    # display entities around the merchant (no block in the world changes); at most 8
+    props:
+      - {block: barrel, x: 1.4, y: 0, z: 0.6, scale: 0.9}
+      - {block: barrel, x: 1.5, y: 0, z: -0.5, scale: 0.7}
+      - {block: soul_lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: purple_carpet, x: 0, y: 0, z: 0, scale: 2.2}
+  northern:
+    name: "Northern Traveller"
+    climate: COLD
+    skins: ["blackmarket/merchant_northern_1.png", "blackmarket/merchant_northern_2.png", "blackmarket/merchant_northern_3.png"]
+    props:
+      - {block: spruce_planks, x: 1.4, y: 0, z: 0.5, scale: 0.7}
+      - {block: barrel, x: 1.5, y: 0, z: -0.5, scale: 0.7}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: brown_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.4, y: 0.7, z: 0.5, scale: 0.45}
+  desert:
+    name: "Desert Trader"
+    climate: HOT
+    skins: ["blackmarket/merchant_desert_1.png", "blackmarket/merchant_desert_2.png", "blackmarket/merchant_desert_3.png"]
+    props:
+      - {block: decorated_pot, x: 1.4, y: 0, z: 0.6, scale: 0.8}
+      - {block: cut_sandstone, x: 1.5, y: 0, z: -0.5, scale: 0.6}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: orange_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.5, y: 0.6, z: -0.5, scale: 0.45}
+  europe:
+    name: "European Merchant"
+    climate: TEMPERATE
+    skins: ["blackmarket/merchant_europe_1.png", "blackmarket/merchant_europe_2.png", "blackmarket/merchant_europe_3.png"]
+    props:
+      - {block: barrel, x: 1.4, y: 0, z: 0.6, scale: 0.9}
+      - {block: oak_planks, x: 1.5, y: 0, z: -0.5, scale: 0.6}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: red_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.5, y: 0.6, z: -0.5, scale: 0.45}
+  east_asia:
+    name: "East Asian Merchant"
+    climate: TEMPERATE
+    skins: ["blackmarket/merchant_east_asia_1.png", "blackmarket/merchant_east_asia_2.png", "blackmarket/merchant_east_asia_3.png"]
+    props:
+      - {block: cherry_planks, x: 1.4, y: 0, z: 0.6, scale: 0.7}
+      - {block: barrel, x: 1.5, y: 0, z: -0.5, scale: 0.7}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: dark_oak_planks, x: -1.4, y: 0, z: -0.6, scale: 0.7}
+      - {block: black_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.4, y: 0.7, z: 0.6, scale: 0.45}
+  south_asia:
+    name: "South Asian Merchant"
+    climate: WARM
+    skins: ["blackmarket/merchant_south_asia_1.png", "blackmarket/merchant_south_asia_2.png", "blackmarket/merchant_south_asia_3.png"]
+    props:
+      - {block: decorated_pot, x: 1.4, y: 0, z: 0.6, scale: 0.8}
+      - {block: cut_copper, x: 1.5, y: 0, z: -0.5, scale: 0.55}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: red_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.5, y: 0.55, z: -0.5, scale: 0.45}
+  steppe:
+    name: "Steppe Trader"
+    climate: TEMPERATE
+    skins: ["blackmarket/merchant_steppe_1.png", "blackmarket/merchant_steppe_2.png", "blackmarket/merchant_steppe_3.png"]
+    props:
+      - {block: barrel, x: 1.4, y: 0, z: 0.6, scale: 0.8}
+      - {block: spruce_planks, x: 1.5, y: 0, z: -0.5, scale: 0.6}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: brown_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.5, y: 0.6, z: -0.5, scale: 0.45}
+  tropical:
+    name: "Tropical Trader"
+    climate: HOT
+    skins: ["blackmarket/merchant_tropical_1.png", "blackmarket/merchant_tropical_2.png", "blackmarket/merchant_tropical_3.png"]
+    props:
+      - {block: bamboo_block, x: 1.4, y: 0, z: 0.6, scale: 0.6}
+      - {block: jungle_planks, x: 1.5, y: 0, z: -0.5, scale: 0.6}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: barrel, x: -1.4, y: 0, z: -0.6, scale: 0.7}
+      - {block: green_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.5, y: 0.6, z: -0.5, scale: 0.45}
+  savanna:
+    name: "Savanna Trader"
+    climate: HOT
+    skins: ["blackmarket/merchant_savanna_1.png", "blackmarket/merchant_savanna_2.png", "blackmarket/merchant_savanna_3.png"]
+    props:
+      - {block: acacia_planks, x: 1.4, y: 0, z: 0.6, scale: 0.7}
+      - {block: decorated_pot, x: 1.5, y: 0, z: -0.5, scale: 0.75}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: orange_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.4, y: 0.7, z: 0.6, scale: 0.45}
+  north_america:
+    name: "North American Trader"
+    climate: TEMPERATE
+    skins: ["blackmarket/merchant_north_america_1.png", "blackmarket/merchant_north_america_2.png", "blackmarket/merchant_north_america_3.png"]
+    props:
+      - {block: barrel, x: 1.4, y: 0, z: 0.6, scale: 0.9}
+      - {block: oak_planks, x: 1.5, y: 0, z: -0.5, scale: 0.6}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: brown_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.5, y: 0.6, z: -0.5, scale: 0.45}
+  latin_america:
+    name: "Latin American Trader"
+    climate: WARM
+    skins: ["blackmarket/merchant_latin_america_1.png", "blackmarket/merchant_latin_america_2.png", "blackmarket/merchant_latin_america_3.png"]
+    props:
+      - {block: decorated_pot, x: 1.4, y: 0, z: 0.6, scale: 0.8}
+      - {block: acacia_planks, x: 1.5, y: 0, z: -0.5, scale: 0.6}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: red_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.5, y: 0.6, z: -0.5, scale: 0.45}
+  oceania:
+    name: "Oceania Traveller"
+    climate: WARM
+    skins: ["blackmarket/merchant_oceania_1.png", "blackmarket/merchant_oceania_2.png", "blackmarket/merchant_oceania_3.png"]
+    props:
+      - {block: barrel, x: 1.4, y: 0, z: 0.6, scale: 0.8}
+      - {block: acacia_planks, x: 1.5, y: 0, z: -0.5, scale: 0.6}
+      - {block: lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: light_gray_carpet, x: 0, y: 0, z: 0, scale: 2.0}
+      - {block: amethyst_cluster, x: 1.5, y: 0.6, z: -0.5, scale: 0.45}
+
+# Where the Earth is on your map, so a place can be turned into latitude and longitude. For a map in the usual
+# (equirectangular) projection: the block X of the map's west edge (180 degrees west) and east edge (180 degrees
+# east), and the block Z of its north edge (90 degrees north) and south edge (90 degrees south). Use edges
+# confirmed on your own map (stand there and look at F3); never guess. world "" = not set up: the Earth
+# regions below are not used, and your own regions and the climate decide.
+earth-map:
+  world: ""
+  west-x: 0
+  east-x: 0
+  north-z: 0
+  south-z: 0
+
+# Broad Earth regions in degrees (lat: [south, north], lon: [west, east]; south and west are negative) and their
+# look. The first match wins, so the more specific ones come first. Coarse on purpose; add your own regions
+# below for exact borders.
+earth-regions:
+  - {name: "the Arctic", lat: [66, 90], lon: [-180, 180], theme: northern}
+  - {name: "Antarctica", lat: [-90, -60], lon: [-180, 180], theme: northern}
+  - {name: "Greenland", lat: [59, 66], lon: [-74, -25], theme: northern}
+  - {name: "the far north of America", lat: [58, 66], lon: [-170, -52], theme: northern}
+  - {name: "Siberia", lat: [55, 66], lon: [60, 180], theme: northern}
+  - {name: "North Africa", lat: [12, 36], lon: [-18, -5.5], theme: desert}
+  - {name: "North Africa", lat: [12, 37.5], lon: [-5.5, 12], theme: desert}
+  - {name: "North Africa", lat: [12, 35], lon: [12, 35], theme: desert}
+  - {name: "the Middle East", lat: [12, 38.5], lon: [35, 63], theme: desert}
+  - {name: "Central Asia", lat: [38.5, 55], lon: [46, 88], theme: steppe}
+  - {name: "Mongolia", lat: [41.5, 52], lon: [88, 120], theme: steppe}
+  - {name: "South Asia", lat: [5, 37], lon: [60, 92], theme: south_asia}
+  - {name: "East Asia", lat: [18, 54], lon: [92, 146], theme: east_asia}
+  - {name: "Southeast Asia", lat: [-11, 18], lon: [92, 141], theme: tropical}
+  - {name: "Oceania", lat: [-48, -10], lon: [112, 180], theme: oceania}
+  - {name: "the Pacific islands", lat: [-30, 25], lon: [141, 180], theme: tropical}
+  - {name: "the Pacific islands", lat: [-30, 25], lon: [-180, -120], theme: tropical}
+  - {name: "Europe", lat: [36, 72], lon: [-25, 45], theme: europe}
+  - {name: "Eastern Europe", lat: [45, 66], lon: [45, 60], theme: europe}
+  - {name: "Africa south of the Sahara", lat: [-36, 12], lon: [-18, 52], theme: savanna}
+  - {name: "the Caribbean", lat: [10, 27], lon: [-85, -59], theme: tropical}
+  - {name: "Mexico and Central America", lat: [7, 30], lon: [-118, -77], theme: latin_america}
+  - {name: "South America", lat: [-56, 13], lon: [-82, -34], theme: latin_america}
+  - {name: "North America", lat: [14, 72], lon: [-170, -52], theme: north_america}
+
+# Your own regions, checked before everything else: block rectangles on your map with a look of their own.
+# In-game: Merchant Looks -> Regions (mark two corners where you stand). Example:
+#   - {name: "the old port", world: world, min-x: 1200, max-x: 1800, min-z: -400, max-z: 300, theme: europe}
+regions: []
+
+# The climate of a place (used when no region applies, and to avoid clothing that does not fit the ground).
+# Snow or ice under the merchant always counts as cold. * stands for any text; a name without "namespace:"
+# matches in every namespace.
+climate:
+  cold:
+    biomes: ["*snow*", "*frozen*", "*ice*", "*glacier*", "*tundra*", "*polar*", "*arctic*", "grove", "jagged_peaks"]
+    theme: northern
+  hot-dry:
+    biomes: ["*desert*", "*badlands*", "*dune*", "*arid*", "*mesa*"]
+    theme: desert
+  hot-wet:
+    biomes: ["*jungle*", "*mangrove*", "*bamboo*", "*rainforest*", "*tropical*"]
+    theme: tropical
+  savanna:
+    biomes: ["*savanna*", "*shrubland*"]
+    theme: savanna

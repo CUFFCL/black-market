@@ -1,0 +1,37 @@
+# BlackMarket - Dirty Money for minigames
+# Also editable in-game: /blackmarket admin -> Dirty Money -> Minigame rewards.
+
+minigames:
+  enabled: true
+  # Most Dirty Money one player can earn per day from minigames. 0 = no limit.
+  # (config.yml economy.daily-earn-cap also applies.)
+  daily-cap: 200
+  # Seconds between two rewards of the same kind for one player. 0 = no pause.
+  cooldown-seconds: 0
+
+  # Amounts for every game without its own section below.
+  default:
+    participation: 5
+    victory: 25
+    # Extra for other places. Set a place to 0 to pay nothing for it.
+    placements:
+      2: 12
+      3: 6
+
+  # Different amounts for single games. The name is the game id as the minigame reports it
+  # (for Arcade: the ids shown by /minigame, for example hexfall or hot_potato).
+  games: {}
+  #  hexfall:
+  #    participation: 8
+  #    victory: 40
+
+  # Arcade: finished, real (non-test) matches are rewarded automatically through the Arcade's
+  # event API. Every match pays each player once, however often it is reported.
+  arcade:
+    enabled: true
+    # Matches with fewer players or shorter than this pay nothing, so they cannot be farmed.
+    min-players: 2
+    min-match-seconds: 20
+    # Staff can also add Dirty Money in the Arcade's Reward Studio: add a reward of the type
+    # "Custom action" with this id and the parameter amount=<number>.
+    reward-action-id: dirtymoney

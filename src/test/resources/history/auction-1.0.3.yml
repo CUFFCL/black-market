@@ -1,0 +1,145 @@
+# BlackMarket - the Underground Auction (1.0.3). See AUCTION_SETUP.md.
+# The arena positions are set in-game with /blackmarket setup (they use your position and facing).
+# Everything else can be changed here or in /blackmarket admin -> Auctions.
+
+# Public auctions. They also need a valid arena (arena.enabled and /blackmarket setup validate).
+enabled: true
+
+schedule:
+  # automatic auctions; staff can always start one with /blackmarket admin auction start
+  auto: false
+  interval-min-minutes: 360
+  interval-max-minutes: 720
+  # no automatic auction with fewer players online
+  min-players: 3
+
+join:
+  # time between "The Underground Auction is opening!" and the start; players join during this time
+  window-seconds: 90
+  # reminders during the join window (seconds before the start)
+  reminders: [30]
+  max-participants: 40
+  # worlds from which nobody can join (minigame worlds, for example)
+  blocked-worlds: []
+
+timing:
+  # bidding time per lot
+  bidding-seconds: 60
+  # winner announcement per lot
+  winner-seconds: 5
+  # pause before the next lot
+  cooldown-seconds: 10
+  # lots per auction (one auction item each)
+  lots-per-auction: 1
+  # "going once, going twice" in the last seconds
+  going-at-seconds: [10]
+
+anti-sniping:
+  enabled: true
+  # a bid in the last window-seconds extends the bidding to extend-seconds from that bid...
+  window-seconds: 10
+  extend-seconds: 10
+  # ...at most this many times per lot
+  max-extensions: 6
+
+bidding:
+  show-highest-bidder: true
+  # quick bid buttons, as multiples of the minimum raise
+  quick-raises: [1, 2, 5, 10]
+
+# Inventories: the plugin never touches inventories. Items won are delivered only after the player has
+# left the auction world, into the inventory of the world they came from. With Multiverse-Inventories the
+# auction world normally has its own inventory group, so players arrive with that group's inventory.
+inventory-safety:
+  # when Multiverse-Inventories is installed but its groups cannot be read, joining is refused
+  # (fail closed) unless this is true
+  trust-unverified-inventory-plugin: false
+  # refuse joining when the auction world shares an inventory group with the player's world
+  require-separate-group: false
+
+arena:
+  # set by /blackmarket setup enable after /blackmarket setup validate passes
+  enabled: false
+  world: ""
+  # positions: "x y z yaw pitch" (set them with /blackmarket setup)
+  centre: ""
+  # players inside this radius of the centre are protected (no damage, no PvP, no block changes)
+  radius: 48
+  audience: []
+  auctioneer: ""
+  photographers: []
+  # extra NPCs: "role x y z yaw pitch", role = guard, guest or assistant
+  extras: []
+  display: ""
+  cameras: []
+  entrance: ""
+  exit: ""
+  spectator: ""
+  # used when a player's own return world is gone
+  safe-return: ""
+  protect: true
+
+npcs:
+  # FancyNpcs NPCs when FancyNpcs is installed; otherwise built-in mannequins with the default skin
+  use-fancynpcs: true
+  # most NPCs in the room at once (auctioneer + photographers + extras)
+  max: 8
+  # skins: a file in plugins/FancyNpcs/skins (the bundled originals are copied to skins/blackmarket/),
+  # a player name, or a skin image URL. "" = the default skin.
+  auctioneer:
+    name: "<gold><bold>The Auctioneer"
+    skin: "blackmarket/auctioneer.png"
+  photographer:
+    name: "<gray>Photographer"
+    skin: "blackmarket/photographer.png"
+    # what photographers hold: an observer block looks like a small camera
+    prop: OBSERVER
+  guard:
+    name: "<dark_gray>Security"
+    skin: "blackmarket/guard.png"
+  guest:
+    name: "<gray>Guest"
+    skin: "blackmarket/guest.png"
+  assistant:
+    name: "<gray>Assistant"
+    skin: "blackmarket/assistant.png"
+
+cinematic:
+  enabled: true
+  # SPECTATOR: the view follows the camera positions (players are put in spectator mode for the
+  # introduction and always get their own mode back). NONE: titles, sounds and NPCs only.
+  camera-mode: SPECTATOR
+  # more participants than this see the introduction without the moving camera
+  max-camera-viewers: 40
+  allow-skip: true
+  # the item on the display stand turns once every this many seconds (smoothly, on the client)
+  display-turn-seconds: 4
+  display-scale: 1.6
+  # photographers flash at most this often (seconds) and never at the same moment
+  flash-interval-seconds: 1.2
+  # The introduction, in ticks (20 ticks = 1 second). Types:
+  #   CAMERA  camera: 1..n | display | auctioneer, move: ticks (0..59, smooth move time)
+  #   TITLE   title, subtitle, fade-in, stay, fade-out (ticks)
+  #   SOUND   sound, volume, pitch          CHAT  text (<auctioneer>, <item>, <rarity>, <price>)
+  #   NPC     npc: auctioneer | photographers | all, action: LOOK_DISPLAY | LOOK_AUDIENCE | SWING
+  #   FLASH   photographers take pictures   REVEAL  the item appears on the display stand
+  #   END     the introduction ends (players get control back)
+  timeline:
+    - {at: 0, type: CAMERA, camera: 1, move: 0}
+    - {at: 0, type: SOUND, sound: "minecraft:ambient.basalt_deltas.mood", volume: 0.6, pitch: 0.8}
+    - {at: 10, type: TITLE, title: "<gold><bold>THE UNDERGROUND AUCTION", subtitle: "<gray>Invitation only", fade-in: 15, stay: 50, fade-out: 15}
+    - {at: 40, type: CAMERA, camera: 2, move: 50}
+    - {at: 90, type: CAMERA, camera: auctioneer, move: 40}
+    - {at: 95, type: NPC, npc: auctioneer, action: LOOK_AUDIENCE}
+    - {at: 100, type: NPC, npc: auctioneer, action: SWING}
+    - {at: 100, type: CHAT, text: "<auctioneer><gray>: Ladies and gentlemen... welcome to the Underground Auction."}
+    - {at: 150, type: CHAT, text: "<auctioneer><gray>: Tonight's lot is something truly special."}
+    - {at: 160, type: NPC, npc: photographers, action: LOOK_DISPLAY}
+    - {at: 170, type: CAMERA, camera: display, move: 50}
+    - {at: 180, type: REVEAL}
+    - {at: 185, type: SOUND, sound: "minecraft:block.beacon.activate", volume: 0.8, pitch: 1.2}
+    - {at: 190, type: FLASH}
+    - {at: 200, type: TITLE, title: "<item>", subtitle: "<rarity>", fade-in: 10, stay: 60, fade-out: 15}
+    - {at: 250, type: NPC, npc: auctioneer, action: SWING}
+    - {at: 260, type: CHAT, text: "<auctioneer><gray>: The bidding starts at <gold><price></gold>."}
+    - {at: 290, type: END}

@@ -1,0 +1,270 @@
+# BlackMarket - main settings
+# Almost everything here can also be changed in-game with /blackmarket admin.
+# After editing this file by hand: /blackmarket admin reload
+
+# Time zone for /blackmarket when and for daily and weekly quest resets. Summer and winter time are
+# handled automatically. Empty means the server's time zone. Example: "America/New_York".
+timezone: ""
+
+# Link shown by /blackmarket while a market is open. Empty = no link.
+map-url: ""
+
+market:
+  # Markets appear by themselves.
+  auto-events: true
+  # Time between two markets: a random value between these (minutes).
+  interval-min-minutes: 180
+  interval-max-minutes: 300
+  # How long a market stays open (minutes).
+  duration-minutes: 30
+  # No market starts with fewer players online.
+  min-players: 1
+  # Chance that a timer really opens a market. 1.0 = always.
+  spawn-chance: 1.0
+  # When no safe place was found: try again after this many minutes.
+  retry-minutes: 5
+  # Seconds between "the market closes" and the merchant disappearing.
+  closing-seconds: 3
+  # How close a player must get to count as having found the merchant (blocks).
+  discovery-radius: 12
+  # Tell everyone who found the market first. The place is never mentioned.
+  announce-discovery: true
+  # A market that was open when the server stopped continues after the restart:
+  # same place, same search circles, the zone that fits the clock.
+  resume-after-restart: true
+  # /blackmarket tells players when the next market is due.
+  show-next-spawn: false
+
+location:
+  # Worlds where the market may appear.
+  worlds: [world]
+  # Stay inside the world border, with a margin.
+  use-world-border: true
+  border-margin: 64
+  # Optional fixed rectangle per world. Example:
+  # bounds:
+  #   world: {min-x: -10000, max-x: 10000, min-z: -5000, max-z: 5000}
+  bounds: {}
+  # Places tried before the event is postponed.
+  max-attempts: 60
+  # Candidates are taken from terrain that is stored on disk, wherever it lies inside the search area,
+  # including chunks that are stored but not loaded. So the map is found even when it is a small part
+  # of a huge world border.
+  #
+  # generate-chunks decides whether the search may ALSO create chunks that do not exist yet.
+  #   false (recommended): never. Use this for a pre-built map (an Earth map, for example).
+  #   true: only switch this on when this world's generator creates the real terrain of your map.
+  #         New chunks are then requested inside location.bounds / the world border, or, when neither
+  #         is set, only next to existing terrain. If the new chunks turn out to be empty, generation
+  #         stops by itself for 30 minutes.
+  generate-chunks: false
+  # Most chunks one search may generate or finish (only with generate-chunks: true).
+  max-new-chunks-per-search: 48
+  # Blocks around the merchant that must be free and safe (3 = a 7x7 area).
+  footprint-radius: 3
+  # Free blocks needed above the ground.
+  headroom: 4
+  # Largest height difference inside the market area.
+  max-height-difference: 2
+  # Largest drop right next to the market area.
+  max-drop: 4
+  # Allowed ground height. A place without any ground (an empty chunk) is refused as EMPTY_CHUNK
+  # whatever these are; changing them never makes empty chunks usable.
+  min-y: 50
+  max-y: 200
+  # true: open sky required (no caves, overhangs or tree cover).
+  require-sky: true
+  # Blocks kept free between the market and claimed land or protected regions.
+  claim-buffer-blocks: 16
+  # Keep away from the world spawn and from players (0 = no rule).
+  min-distance-from-spawn: 200
+  min-distance-from-players: 0
+  # Biomes where the market never appears. "*ocean" matches every biome containing "ocean".
+  denied-biomes: ["*ocean", "river", "frozen_river", "*beach"]
+  # Circles where the market never appears. Add them in-game (Location Settings) or here:
+  # exclusions:
+  #   - {name: spawn, world: world, x: 0, z: 0, radius: 500}
+  exclusions: []
+
+  # ---------------------------------------------------------------- spreading markets over the map
+  # The search does not take the first safe place it finds. Every safe place gets a spawn weight:
+  #   weight = climate x weighted areas x recent markets
+  # 1 = normal, 0.1 = ten times less likely per place than normal land, 0 = never.
+  # Note: "per place". If a kind of land is much larger on your map than everything else (an
+  # equirectangular Earth map stretches Antarctica over the full map width), it still shows up more
+  # often than its weight alone suggests. /blackmarket admin search 20 shows the real mix; lower the
+  # weight or add a weighted area with confirmed coordinates if it is still too often.
+  # /blackmarket admin terrain shows the weight of the place where you stand and why.
+  spawn-weights:
+    snowy-biomes: 0.10
+    frozen-biomes: 0.10
+    # Snow or ice on the ground, whatever the biome is called. Catches maps that give snowy land an
+    # ordinary biome. A place counts when at least ice-covered-share of the market area is snow or ice.
+    ice-covered-ground: 0.10
+    ice-covered-share: 0.5
+    other-biomes: 1.0
+    # Which biome names count as snowy or frozen. * stands for any text; a name without "namespace:"
+    # matches in every namespace (minecraft:, terralith:, a map's own...).
+    snowy-patterns: ["*snow*", "grove", "jagged_peaks"]
+    frozen-patterns: ["*frozen*", "*ice*", "*glacier*", "*polar*", "*arctic*", "*tundra*"]
+    # Your own rules for single biomes. The first matching rule decides the climate weight, before the
+    # categories above. Example:
+    #   biomes:
+    #     "minecraft:ice_spikes": 0
+    #     "earth:antarctica": 0.02
+    biomes: {}
+
+  # Rectangles with their own weight, for when the biome names do not tell (multiplied, 0 = never).
+  # Use coordinates confirmed on your own map (stand on the spot and look at F3), never guesses.
+  # In-game: /blackmarket admin -> Location Settings -> Spawn spread -> Weighted areas.
+  # Example shape (fill in your own confirmed edges; these are not real Earth-map values):
+  #   weighted-areas:
+  #     - {name: antarctica, world: world, min-x: WEST, max-x: EAST, min-z: NORTH-EDGE, max-z: SOUTH-EDGE, weight: 0.05}
+  weighted-areas: []
+
+  # Keep new markets away from the last ones. A place within min-distance blocks of one of the last
+  # "remember" markets gets this weight (0 = never there). Stored in the database, so it survives restarts.
+  recent-locations:
+    remember: 8
+    min-distance: 1000
+    weight: 0.05
+
+  selection:
+    # A safe place with a weight below 1 takes part with that probability; the others are kept aside.
+    # Taking part places are collected until their weights add up to pool-weight (2 = two ordinary
+    # places) or max-candidates were collected, then one is drawn by weight. More = more choice, a little
+    # more work per search.
+    pool-weight: 2.0
+    max-candidates: 8
+    # When every safe place found has a weight below fallback-min-weight:
+    #   ACCEPT   choose among them anyway, by weight (the market always opens).
+    #   POSTPONE try again after retry-minutes, at most max-postpones times in a row, then accept.
+    fallback: ACCEPT
+    fallback-min-weight: 0.5
+    max-postpones: 2
+
+merchant:
+  # MiniMessage format.
+  name: "<dark_purple><bold>The Underground Merchant"
+  # FancyNpcs skin: a player name or a skin URL. Used when regional looks are off (or a look has no skins);
+  # empty = the Black Market Trader skins of themes.yml.
+  skin: ""
+  # Regional looks (1.0.12): the merchant's clothing and props fit the region and climate where the market
+  # opens (themes.yml). In-game: /blackmarket admin -> Market Control -> Merchant Looks.
+  themes:
+    enabled: true
+    # the look when no region or climate matches (and when regional looks are off)
+    fallback: default
+    # props in the look's style around the merchant; false = the decorations below
+    props: true
+    # for testing: every merchant gets this look ("" = chosen by region). See themes.yml for the names.
+    override: ""
+  # Mob used when FancyNpcs is not installed.
+  fallback-entity: WANDERING_TRADER
+  turn-to-player: true
+  # The floating title above the merchant: one line each, close above the head, no box behind it.
+  hologram:
+    enabled: true
+    # Where the lowest line starts, in blocks above the merchant's feet (the head ends at about 1.9).
+    height: 2.05
+    # How often the countdown text is refreshed (seconds).
+    update-seconds: 5
+    # Behind the text: none (no box), soft (a faint dark glass), default (Minecraft's grey box) or a colour #AARRGGBB.
+    background: none
+    # A thin shadow under the letters keeps the text readable on bright sand and snow.
+    shadow: true
+    # Top to bottom. scale is the text size (1.0 = a player's name tag). <time> is the time left, <tier> the tier.
+    # The text is always fully lit, so it reads the same at night and underground.
+    lines:
+      - {text: "<gradient:#a86aff:#dcc2ff><bold>The Underground Merchant</bold></gradient>", scale: 0.9}
+      - {text: "<#cdc6d8>Right-click to trade", scale: 0.62}
+      - {text: "<#e3bf68>Leaves in <#fff2d2><time>", scale: 0.7}
+  effects:
+    # Particles and sounds are only produced while a player is within range.
+    particles: true
+    particle: WITCH
+    particle-count: 8
+    range: 32
+    ambient-sound: "minecraft:block.portal.ambient"
+    ambient-interval-seconds: 8
+    spawn-sound: "minecraft:entity.illusioner.cast_spell"
+    despawn-sound: "minecraft:entity.enderman.teleport"
+    # A harmless lightning effect when the merchant arrives. It can be seen from far away.
+    spawn-lightning: false
+  decorations:
+    # Props around the merchant. They are display entities: no block in the world is changed.
+    enabled: true
+    blocks:
+      - {block: barrel, x: 1.4, y: 0, z: 0.6, scale: 0.9}
+      - {block: barrel, x: 1.5, y: 0, z: -0.5, scale: 0.7}
+      - {block: soul_lantern, x: -1.3, y: 0, z: 0.8, scale: 0.8}
+      - {block: chest, x: -1.4, y: 0, z: -0.6, scale: 0.8}
+      - {block: purple_carpet, x: 0, y: 0, z: 0, scale: 2.2}
+
+teleport-protection:
+  # Players cannot teleport next to the merchant to skip the search.
+  enabled: true
+  radius: 150
+  block-into: true
+  block-out-of: false
+  # Kinds of teleport that are covered. COMMAND and PLUGIN cover /tpa, /home, /warp, /back and plugin teleports.
+  # Ender pearls, chorus fruit and portals are normal gameplay and are not listed.
+  causes: [COMMAND, PLUGIN, UNKNOWN]
+  # Players who already found the market, or who were taken out of the area by a teleport
+  # (a minigame, for example), may teleport back.
+  allow-return: true
+
+buyer-reveal:
+  # Optional competition feature. OFF by default.
+  # After buying a valuable item, the buyer's rough position is announced once.
+  enabled: false
+  min-rarity: LEGENDARY
+  delay-seconds: 30
+  # The announced position is off by up to half of this, in any direction.
+  accuracy-blocks: 150
+  # Nothing is announced while the buyer is in claimed or protected land.
+  respect-protection: true
+
+economy:
+  currency-name: "Dirty Money"
+  max-balance: 1000000000
+  # Most Dirty Money one player can earn per day from minigames (and quests, if enabled in quests.yml). 0 = no limit.
+  daily-earn-cap: 500
+  # Lines shown by /dirtymoney history.
+  history-size: 10
+  # /dirtymoney pay <player> <amount> (1.0.8): players send their own Dirty Money to each other. Each
+  # transfer is one database transaction (debit, credit and both history lines together, or nothing).
+  # Transfers never count as earned Dirty Money (daily limits, quests).
+  transfers:
+    enabled: true
+    min-amount: 1
+    # most per transfer; 0 = only the recipient's maximum balance limits it
+    max-amount: 100000
+    # seconds between two transfers of the same player
+    cooldown-seconds: 10
+    # most a player may send per day in total; 0 = no limit
+    daily-limit: 0
+
+announcements:
+  chat: true
+  actionbar: false
+  # A boss bar with search radius and time left while a market is open.
+  bossbar: false
+  bossbar-update-seconds: 5
+  # Sound played with an announcement. Empty = none.
+  sound: "minecraft:block.note_block.chime"
+  sound-volume: 0.7
+  # Black Market lines are at least this far apart (seconds).
+  min-gap-seconds: 3
+  # The same line is not repeated within this time (seconds).
+  duplicate-seconds: 30
+  # A line that had to wait longer than this is dropped (seconds).
+  stale-seconds: 60
+  max-queue: 8
+
+# The location hints of 1.0.0-1.0.2 (biome, height, half of the zone) were removed in 1.0.3: players use
+# the live map (/map). A "hints:" section in an older file is ignored. (The tracker compass was removed in 1.0.8.)
+
+storage:
+  # SQLite file inside this plugin's folder.
+  file: blackmarket.db

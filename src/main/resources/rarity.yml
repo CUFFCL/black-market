@@ -1,0 +1,128 @@
+# BlackMarket - automatic rarities for the item manager (1.0.11). See ITEM_MANAGER.md.
+#
+# When staff add items with the item manager (/blackmarket admin -> Black Market Items or Secret Exchange ->
+# Add Items), every item gets a SUGGESTED rarity. Staff review the suggestions and can change every one of them
+# before anything is saved. The suggestion is never random: the same item always gets the same suggestion, and
+# the review screen shows why.
+#
+# How a suggestion is made, in this order:
+#   1. an item whose rarity staff chose before (exactly the same item) gets that rarity again;
+#   2. the first matching rule below decides;
+#   3. otherwise the item gets points (material, the game's own rarity, enchantments, custom data, keywords)
+#      and the points decide.
+# Items already saved in a catalogue are NEVER changed by this file. "Suggest rarities for saved items" in the
+# Rarity Categories menu shows a preview first and changes nothing until staff confirm.
+
+# points needed for each rarity (fewer points than "uncommon" is Common)
+thresholds:
+  uncommon: 10
+  rare: 22
+  epic: 38
+  legendary: 58
+  mythic: 80
+
+# a suggestion within this many points of the next or the previous rarity is marked "needs review"
+review-margin: 3
+
+# Items matching a rule get its rarity straight away (the first matching rule wins). A rule may use:
+#   material: the item type, * as a wildcard ("*_SPAWN_EGG")
+#   name: text in the item's name (any case)      lore: text in its lore (any case)
+#   plugin: a namespace of plugin data on the item (custom items: "mmoitems", "itemsadder", "oraxen", ...)
+#   model: its item model ("namespace:path") or "any" for any custom model
+# All parts of one rule must match.
+rules:
+  - {material: "DRAGON_EGG", rarity: MYTHIC}
+  - {material: "*_SPAWN_EGG", rarity: EPIC}
+  - {material: "SPAWNER", rarity: LEGENDARY}
+  # - {plugin: "mmoitems", name: "excalibur", rarity: LEGENDARY}
+
+# points for what the item is (the highest matching pattern counts; * is a wildcard)
+materials:
+  "DIRT": 0
+  "COBBLESTONE": 0
+  "*_LOG": 1
+  "IRON_*": 6
+  "GOLDEN_*": 6
+  "GOLD_*": 6
+  "EMERALD*": 10
+  "DIAMOND": 14
+  "DIAMOND_*": 18
+  "NETHERITE_INGOT": 30
+  "NETHERITE_SCRAP": 16
+  "NETHERITE_*": 34
+  "ANCIENT_DEBRIS": 18
+  "ELYTRA": 45
+  "NETHER_STAR": 40
+  "BEACON": 45
+  "TOTEM_OF_UNDYING": 30
+  "TRIDENT": 30
+  "MACE": 40
+  "HEAVY_CORE": 36
+  "ENCHANTED_GOLDEN_APPLE": 30
+  "GOLDEN_APPLE": 10
+  "SHULKER_BOX": 26
+  "*_SHULKER_BOX": 26
+  "SHULKER_SHELL": 14
+  "END_CRYSTAL": 18
+  "DRAGON_HEAD": 30
+  "*_SMITHING_TEMPLATE": 18
+  "NETHERITE_UPGRADE_SMITHING_TEMPLATE": 30
+  "ECHO_SHARD": 16
+  "RECOVERY_COMPASS": 20
+  "*_POTTERY_SHERD": 8
+  "MUSIC_DISC_*": 12
+  "TRIAL_KEY": 8
+  "OMINOUS_TRIAL_KEY": 18
+  "*_HORSE_ARMOR": 10
+  "EXPERIENCE_BOTTLE": 6
+  "ENCHANTED_BOOK": 4
+
+# points for the game's own rarity of the item (the colour of its name); counts only when it is higher
+# than the material's points above
+vanilla-rarity:
+  common: 0
+  uncommon: 10
+  rare: 18
+  epic: 28
+
+enchantments:
+  per-level: 3
+  # each level above what an enchanting table gives (Sharpness VII: two levels above V)
+  over-max: 8
+  # Mending, Frost Walker, Soul Speed...: enchantments the table never gives
+  treasure: 6
+  curse: -4
+  max-points: 50
+
+custom:
+  attribute-modifier: 6
+  max-attribute-points: 24
+  custom-name: 3
+  # per lore line, at most 6 lines count
+  lore-line: 1
+  # custom model data or its own item model (a resource pack item)
+  custom-model: 6
+  unbreakable: 8
+  # data of another plugin (a custom item)
+  plugin-data: 4
+  # A custom item without strong evidence (no enchantments, no attributes, no rule) is never suggested
+  # above this rarity, and always marked "needs review": its real value is not known.
+  unknown-custom-cap: EPIC
+
+# words in the name or the lore that add points (any case; each word counts once)
+keywords:
+  mythic: 16
+  legendary: 12
+  godly: 12
+  divine: 10
+  ancient: 6
+  epic: 6
+  rare: 4
+
+# Prices the item manager starts with, per rarity. Staff change them for the whole batch, a rarity or one item
+# in the review screen before saving.
+default-prices:
+  shop: {common: 50, uncommon: 150, rare: 400, epic: 1000, legendary: 2500, mythic: 6000}
+  auction-start: {common: 100, uncommon: 300, rare: 800, epic: 2000, legendary: 5000, mythic: 12000}
+  # the minimum raise of an auction item, as a percentage of its starting bid
+  auction-raise-percent: 10

@@ -1,0 +1,144 @@
+# BlackMarket - quests
+# Enable or disable quests and change rewards and goals in-game: /blackmarket admin -> Quests.
+# New quests are added here, then: /blackmarket admin reload
+
+settings:
+  # How many daily / weekly quests are active at the same time (the same for every player).
+  # 0 = all enabled quests.
+  daily-active: 3
+  weekly-active: 2
+  # true: quest rewards use up the daily earning limit (config.yml economy.daily-earn-cap).
+  count-towards-daily-cap: false
+  # Mobs from spawners, spawn eggs and similar give no quest progress.
+  ignore-farm-mobs: true
+
+# Quest types:
+#   MINE          break natural blocks            targets: block materials
+#   HARVEST       harvest fully grown crops       targets: crop materials
+#   FISH          catch something                 targets: item materials
+#   KILL          kill mobs                       targets: entity types
+#   EXPLORE       enter chunks new to you in this period
+#   MINIGAME_PLAY / MINIGAME_WIN                  targets: game ids
+#   MARKET_FIND   find the merchant
+#   MARKET_BUY    buy something at the market
+#   CUSTOM        progress comes from a Skript or plugin: console command  bmquest <player> <questId> [amount]
+#
+# Anti-farming built in: blocks placed by players do not count when broken, unripe crops do not count,
+# farm mobs do not count, creative mode does not count, events cancelled by Lands/WorldGuard do not count.
+# max-progress-per-minute (optional) limits how fast a quest can advance.
+quests:
+  miner:
+    name: "Dig deep"
+    description: "Mine 96 ore blocks"
+    type: MINE
+    targets: [COAL_ORE, DEEPSLATE_COAL_ORE, IRON_ORE, DEEPSLATE_IRON_ORE, COPPER_ORE, DEEPSLATE_COPPER_ORE, GOLD_ORE,
+              DEEPSLATE_GOLD_ORE, REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE, LAPIS_ORE, DEEPSLATE_LAPIS_ORE, DIAMOND_ORE,
+              DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, NETHER_QUARTZ_ORE, NETHER_GOLD_ORE]
+    amount: 96
+    reward: 30
+    period: DAILY
+    icon: IRON_PICKAXE
+  quarry:
+    name: "Stone breaker"
+    description: "Mine 400 stone or deepslate"
+    type: MINE
+    targets: [STONE, DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF]
+    amount: 400
+    reward: 20
+    period: DAILY
+    icon: STONE
+    max-progress-per-minute: 240
+  farmer:
+    name: "Harvest season"
+    description: "Harvest 128 fully grown crops"
+    type: HARVEST
+    amount: 128
+    reward: 25
+    period: DAILY
+    icon: WHEAT
+  angler:
+    name: "Gone fishing"
+    description: "Catch 15 things with a fishing rod"
+    type: FISH
+    amount: 15
+    reward: 25
+    period: DAILY
+    icon: FISHING_ROD
+    max-progress-per-minute: 6
+  hunter:
+    name: "Monster hunter"
+    description: "Defeat 40 hostile mobs"
+    type: KILL
+    targets: [ZOMBIE, SKELETON, CREEPER, SPIDER, CAVE_SPIDER, ENDERMAN, WITCH, DROWNED, HUSK, STRAY, PHANTOM, PILLAGER,
+              VINDICATOR, BLAZE, WITHER_SKELETON, PIGLIN_BRUTE, HOGLIN, MAGMA_CUBE, SLIME, GUARDIAN, BOGGED, BREEZE]
+    amount: 40
+    reward: 30
+    period: DAILY
+    icon: IRON_SWORD
+  explorer:
+    name: "Wanderlust"
+    description: "Travel through 150 chunks you have not visited today"
+    type: EXPLORE
+    amount: 150
+    reward: 25
+    period: DAILY
+    icon: COMPASS
+  arcade_player:
+    name: "Arcade regular"
+    description: "Take part in 3 minigames"
+    type: MINIGAME_PLAY
+    amount: 3
+    reward: 20
+    period: DAILY
+    icon: TARGET
+  smuggler:
+    name: "Smuggler's nose"
+    description: "Find the Underground Merchant"
+    type: MARKET_FIND
+    amount: 1
+    reward: 40
+    period: DAILY
+    icon: ENDER_EYE
+  weekly_miner:
+    name: "Mother lode"
+    description: "Mine 64 diamond ore"
+    type: MINE
+    targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+    amount: 64
+    reward: 150
+    period: WEEKLY
+    icon: DIAMOND
+  weekly_champion:
+    name: "Arcade champion"
+    description: "Win 5 minigames"
+    type: MINIGAME_WIN
+    amount: 5
+    reward: 150
+    period: WEEKLY
+    icon: GOLDEN_HELMET
+  weekly_explorer:
+    name: "Cartographer"
+    description: "Travel through 1500 new chunks this week"
+    type: EXPLORE
+    amount: 1500
+    reward: 120
+    period: WEEKLY
+    icon: FILLED_MAP
+  weekly_customer:
+    name: "Loyal customer"
+    description: "Buy 3 items at the Black Market"
+    type: MARKET_BUY
+    amount: 3
+    reward: 100
+    period: WEEKLY
+    icon: EMERALD
+  server_event:
+    name: "Event participant"
+    description: "Take part in a server event"
+    type: CUSTOM
+    amount: 1
+    reward: 50
+    period: WEEKLY
+    icon: FIREWORK_ROCKET
+    # Progress comes from a Skript:  execute console command "bmquest %player% server_event 1"
+    enabled: false

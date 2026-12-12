@@ -1,0 +1,25 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+run/
+*.tmp
+*.bak
+.env
+*.pem
+*.key
+__pycache__/
+
+# auction house generator
+auction-house/**/__pycache__/
+!auction-house/out/
+
+# Local tooling
+.claude/
+CLAUDE.md
+AGENTS.md

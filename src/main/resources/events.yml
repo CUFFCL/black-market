@@ -1,0 +1,143 @@
+# BlackMarket - special markets, first finder rewards and effects (1.0.3).
+# Everything here can also be changed in-game: /blackmarket admin.
+# Colours are hex codes (#rrggbb). Sounds are Minecraft sound keys, for example minecraft:block.beacon.activate.
+
+# Every market gets ONE tier, drawn by weight. The weights do not have to add up to 100: a tier's chance is
+# its weight divided by the sum of all enabled weights. With the defaults: 75%, 19%, 5% and 1%.
+# Market rarity and item rarity are separate: min-item-rarity and guaranteed-rarity only choose the stock.
+# A tier that promises an item (guaranteed-rarity) is only used when such an item exists in its rotation;
+# otherwise the market becomes its fallback tier, and nothing is promised that is not in stock.
+tiers:
+  normal:
+    enabled: true
+    display-name: "Black Market"
+    color: "#8a2be2"
+    weight: 75
+    # 0 = market.duration-minutes of config.yml
+    duration-minutes: 0
+    # a rotation name of shop.yml, or "" for the normal rotation cycle
+    rotation: ""
+    # COMMON, UNCOMMON, RARE, EPIC, LEGENDARY or MYTHIC; items below min-item-rarity are not sold
+    min-item-rarity: COMMON
+    # at least one item of this rarity or higher is in stock; NONE = no promise
+    guaranteed-rarity: NONE
+    # "" = the merchant name and skin of config.yml
+    merchant-name: ""
+    merchant-skin: ""
+    # message under announcements: in messages.yml
+    announcement: spawned
+    sound: ""
+    # extra particles around the merchant when it appears
+    effects: false
+    # the Mythic arrival cinematic (see mythic-arrival below)
+    arrival-cinematic: false
+    # colour of the search circle on the live map; "" = map.yml
+    map-color: ""
+    fallback: ""
+  rare:
+    enabled: true
+    display-name: "Rare Black Market"
+    color: "#3fa9ff"
+    weight: 19
+    duration-minutes: 0
+    rotation: ""
+    min-item-rarity: COMMON
+    guaranteed-rarity: RARE
+    merchant-name: ""
+    merchant-skin: ""
+    announcement: spawned-rare
+    sound: "minecraft:block.amethyst_block.chime"
+    effects: false
+    arrival-cinematic: false
+    map-color: "#3fa9ff"
+    fallback: normal
+  legendary:
+    enabled: true
+    display-name: "Legendary Black Market"
+    color: "#ffaa00"
+    weight: 5
+    duration-minutes: 0
+    rotation: ""
+    min-item-rarity: UNCOMMON
+    guaranteed-rarity: LEGENDARY
+    merchant-name: ""
+    merchant-skin: ""
+    announcement: spawned-legendary
+    sound: "minecraft:ui.toast.challenge_complete"
+    effects: true
+    arrival-cinematic: false
+    map-color: "#ffaa00"
+    fallback: rare
+  mythic:
+    enabled: true
+    display-name: "Mythic Black Market"
+    color: "#ff3355"
+    weight: 1
+    duration-minutes: 0
+    rotation: ""
+    min-item-rarity: RARE
+    guaranteed-rarity: MYTHIC
+    merchant-name: "<#ff3355><bold>Underground Merchant"
+    merchant-skin: ""
+    announcement: spawned-mythic
+    sound: ""
+    effects: true
+    arrival-cinematic: true
+    map-color: "#ff3355"
+    fallback: legendary
+
+# The first player to physically reach a market (within market.discovery-radius) gets this reward,
+# once per market. Items are added in-game (/blackmarket admin -> First Finder Rewards) and stored in the
+# database with all their data.
+first-finder:
+  enabled: true
+  money: 25
+  # tell everyone who found it first (never where)
+  announce: true
+  # console commands run once for the finder: <player>, <uuid>, <tier>
+  commands: []
+  # most first-finder rewards one player can get per day (0 = no limit)
+  daily-limit: 3
+  # minutes between two first-finder rewards of the same player (0 = none)
+  cooldown-minutes: 0
+  # markets opened by staff at their own position (/blackmarket admin spawn here) give no reward
+  staff-placed-markets: false
+  # other values per tier, for example:  legendary: {money: 75}
+  tiers:
+    rare:
+      money: 40
+    legendary:
+      money: 75
+    mythic:
+      money: 150
+
+# The tracker compass was removed in 1.0.8; players find the market with the live map (/map). A "tracker:"
+# section in an older file is ignored.
+
+# The arrival cinematic of very rare markets (tiers with arrival-cinematic: true). It only plays when the
+# market really is that tier, its promised item is in stock and the server is healthy. The market opens
+# normally whether or not it plays.
+mythic-arrival:
+  enabled: true
+  title: "<#ff3355><bold>THE UNDERGROUND MERCHANT"
+  subtitle: "<gray>An extremely rare market has appeared"
+  # played once for every player, at the player's own position (it never gives the place away)
+  sound: "minecraft:block.beacon.activate"
+  # the merchant appears after this delay, inside a short ring of particles
+  delay-seconds: 3
+  # particles of the whole animation, for every player near the merchant together
+  particles: 60
+
+# Effects never come before the server: optional effects are skipped first when the server is busy.
+# Money, bids and deliveries are never affected by these settings.
+performance:
+  # fewer particles and no flashes for everyone
+  low-effects: false
+  # optional effects are skipped while the server is slower than this (ticks per second)
+  min-tps: 18.0
+  # ...or while one tick takes longer than this (milliseconds)
+  max-mspt: 45
+  # most particles the plugin sends per second, all effects together
+  particle-budget-per-second: 200
+  # effects are only sent to players this close (blocks)
+  effect-range: 48

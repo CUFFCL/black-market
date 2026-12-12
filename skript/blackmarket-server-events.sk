@@ -1,0 +1,51 @@
+# BlackMarket - server events, quests and announcements from Skript (plain Skript)
+#
+# EXAMPLE ONLY. Nothing here is loaded automatically and no existing script is touched.
+#
+# Console commands the Black Market offers to scripts (console only; players cannot run them):
+#
+#   dirtymoney admin give <player> <amount>      add Dirty Money (does not count towards daily limits)
+#   dirtymoney admin remove <player> <amount>    remove Dirty Money (refused when the balance is too low)
+#   dirtymoney admin set <player> <amount>       set a balance
+#   bmquest <player> <questId> [amount]          progress for a quest of type CUSTOM (quests.yml)
+#   bmannounce <low|normal|high|critical> <text> send a line through the Black Market announcement queue
+#   bmreward ...                                 see blackmarket-minigame-rewards.sk
+#
+# Placeholders (need PlaceholderAPI and skript-placeholders):
+#   %blackmarket_active%  %blackmarket_state%  %blackmarket_time_remaining%  %blackmarket_next_spawn%
+#   %blackmarket_search_radius%  %blackmarket_zone_phase%  %blackmarket_balance%  %blackmarket_balance_formatted%
+#   %blackmarket_quests_completed%  %blackmarket_quests_claimable%  %blackmarket_found%
+
+# 1. A server event hands out Dirty Money to everyone online.
+command /dropparty:
+    permission: server.events
+    trigger:
+        loop all players:
+            execute console command "dirtymoney admin give %loop-player% 25"
+        # one line, spaced and de-duplicated together with the Black Market's own lines
+        execute console command "bmannounce normal <gold>Drop party! <gray>Everyone online received <white>25 Dirty Money</white>."
+
+# 2. A CUSTOM quest that is completed by taking part in a server event.
+#    Enable the quest "server_event" in /blackmarket admin -> Quests first.
+command /eventcheckin:
+    trigger:
+        execute console command "bmquest %player% server_event 1"
+        send "&aYou are checked in for today's event."
+
+# 3. Ask whether a market is open (placeholder through skript-placeholders).
+command /marketopen:
+    trigger:
+        set {_active} to placeholder "blackmarket_active" from player
+        if {_active} is "yes":
+            set {_radius} to placeholder "blackmarket_search_radius" from player
+            set {_time} to placeholder "blackmarket_time_remaining" from player
+            send "&dA Black Market is open! &7Search radius &f%{_radius}% &7blocks, closes in &f%{_time}%&7."
+        else:
+            send "&7No Black Market right now."
+
+# 4. Staff shortcut: open a market now (the same as /blackmarket admin spawn).
+command /openmarket:
+    permission: blackmarket.admin.market
+    trigger:
+        execute console command "blackmarket admin spawn"
+        send "&7Looking for a safe place for the Black Market..."

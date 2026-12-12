@@ -1,0 +1,47 @@
+# BlackMarket - rewarding a Skript minigame (plain Skript, no addon needed)
+#
+# EXAMPLE ONLY. Copy what you need into your own script; this file is not installed anywhere by the plugin
+# and nothing here replaces or changes an existing script.
+#
+# How it works
+#   Your minigame script tells the Black Market who took part and who won with the console command
+#
+#       bmreward <player> <matchId> <participation|victory|place:N> <game> [source]
+#
+#   - <matchId> must be different for every match (letters, digits, _ . : -, at most 64). The same
+#     match can be reported as often as you like: every player is paid once per result, never twice.
+#   - <game> is a short id (letters, digits, _ or -). Amounts per game are set in
+#     plugins/BlackMarket/rewards.yml or in-game: /blackmarket admin -> Dirty Money -> Minigame rewards.
+#   - The command only works from the console, so "execute console command" is required. A player can
+#     never run it, whatever permissions they have.
+#   - Daily limits and the "pause between rewards" setting apply automatically.
+
+# A match id that is unique for every match: the game name plus the time the match ended.
+function bmMatchId(game: text) :: text:
+    return "%{_game}%-%unix timestamp of now%"
+
+# Call this once when your minigame ends.
+#   {_players::*} = everyone who played, {_winner} = the winner
+function bmRewardMatch(game: text, players: players, winner: player):
+    set {_match} to bmMatchId({_game})
+    loop {_players::*}:
+        execute console command "bmreward %loop-value% %{_match}% participation %{_game}% skript"
+    execute console command "bmreward %{_winner}% %{_match}% victory %{_game}% skript"
+
+# Example: a tiny "last player standing" game kept in Skript variables.
+# {spleef::players::*} holds the players of the running round.
+on death of player:
+    {spleef::players::*} contains victim
+    remove victim from {spleef::players::*}
+    add victim to {spleef::everyone::*}
+    if size of {spleef::players::*} is 1:
+        set {_winner} to first element of {spleef::players::*}
+        add {_winner} to {spleef::everyone::*}
+        bmRewardMatch("spleef", {spleef::everyone::*}, {_winner})
+        broadcast "&6%{_winner}% &ewon Spleef!"
+        delete {spleef::players::*}
+        delete {spleef::everyone::*}
+
+# Second and third place work the same way:
+#   execute console command "bmreward %{_second}% %{_match}% place:2 %{_game}% skript"
+#   execute console command "bmreward %{_third}% %{_match}% place:3 %{_game}% skript"
